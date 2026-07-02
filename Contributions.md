@@ -11,21 +11,19 @@ flowchart TB
     main[":main<br/>Current release<br/><red>Locked branch!</red>"]
     develop[":develop<br/>Central mergepoint<br/>Beta code"]
 
-    subgraph branches[" "]
-        direction LR
-        develop_tom[":develop_tom<br/>working branch<br/>my changes here"]
-        develop_wertzui[":develop_wertzui<br/>working branch<br/>changes here"]
-        develop_someone[":develop_someone<br/>working branch<br/>changes here"]
-        develop_you[":develop_you<br/>working branch<br/>your changes here"]
-    end
+    develop_tom[":develop_tom<br/>working branch<br/>my changes here"]
+    develop_wertzui[":develop_wertzui<br/>working branch<br/>changes here"]
+    develop_someone[":develop_someone<br/>working branch<br/>changes here"]
+    develop_you[":develop_you<br/>working branch<br/>your changes here"]
 
-    main ~~~ develop -.-> |PR's only accepted<br/>from develop|main
-    develop <-.->|FF merge | develop_tom 
-    develop <-.->|PR's | develop_wertzui
-    develop <-.->|PR's | develop_someone
-    develop <-.->|Your PR's | develop_you
+    main ~~~ develop
+    develop -.->|PR's only accepted<br/>from develop| main
 
-    style branches stroke:grey
+    develop <-.->|FF merge| develop_tom
+    develop <-.->|PR's| develop_wertzui
+    develop <-.->|PR's| develop_someone
+    develop <-.->|Your PR's| develop_you
+
     style main stroke:red,color:red
     style develop_you stroke:green,color:green
 ```
