@@ -1,6 +1,9 @@
+# Contributions
+
 At first - thanks for supporting this project, much appreciated!
 
-To keep things clean and avoid chaos, please follow this simple branch workflow if you want help us developing the integration further.
+To keep things clean and avoid chaos, please follow this simple branch workflow
+if you want to help us develop the integration further.
 
 ## Branch structure
 
@@ -14,7 +17,6 @@ To keep things clean and avoid chaos, please follow this simple branch workflow 
 
     main[":main<br/>Holds current release<br/><red>Locked - *NO* PR's!</red>"]
     develop[":develop<br/>Central mergepoint<br/>Fork from here"]
-
     main ~~~ develop
     develop -.->|New release version:<br/>FF merge only.| main
 
@@ -22,7 +24,6 @@ To keep things clean and avoid chaos, please follow this simple branch workflow 
     develop_you[":your_branch_name<br/>create it from :develop<br/>your changes go here"]
     develop_someone[":develop_someone<br/>working branch<br/>changes go here"]
     develop_sometwo[":develop_sometwo<br/>working branch<br/>changes go here"]
-
     develop <-.->|FF merge| develop_tom
     develop <-.->|Your PR's| develop_you
     develop <-.->|PR's| develop_someone
@@ -32,7 +33,7 @@ To keep things clean and avoid chaos, please follow this simple branch workflow 
 
     style main stroke:red,color:red
     style develop stroke:green,color:green
-    style develop_you stroke:green,color:green 
+    style develop_you stroke:green,color:green
 ```
 
 ## Contributions: Step-by-step
@@ -41,25 +42,80 @@ To keep things clean and avoid chaos, please follow this simple branch workflow 
   Please fork the repository and do your work in your own copy.
 
 - **Create your own working branch**<br/>
-  Create your branch based on `develop` (select develop branch, then create your own working branch from it).
+  Create your branch based on `develop` (select develop branch, then create your
+  own working branch from it).
 
       git checkout develop
       git pull
       git checkout -b develop_yourname
 
 - **Keep your branch up to date**<br/>
-  Before opening or updating a PR, please sync your branch with the latest `develop`.
+  Before opening or updating a PR, please sync your branch with the latest
+  `develop`.
 
 - **Always create your pull request against `develop`**<br/>
-  All new features, fixes and experiments must go into `develop` first. The `main` branch is configured to auto-reject direct PR's.
+  All new features, fixes and experiments must go into `develop` first. The
+  `main` branch is configured to auto-reject direct PR's.
 
 - **Please enable editable pull requests**<br/>
-  When opening the PR, keep **Allow edits by maintainers** enabled. This makes it much easier to help with small fixes, cleanup or merge conflicts.
+  When opening the PR, keep **Allow edits by maintainers** enabled. This makes it
+  much easier to help with small fixes, cleanup or merge conflicts.
 
 - **Keep your branch focused**<br/>
-  One topic per pull request is much easier to review than one huge mixed change.
+  One topic per pull request is much easier to review than one huge mixed
+  change.
 
 - **Short description helps a lot**<br/>
-  Please briefly describe what you changed, why you changed it, and whether you already tested it.
+  Please briefly describe what you changed, why you changed it, and whether you
+  already tested it.
 
 **And again: Thank you for contributing!!!**
+
+## Before opening a pull request
+
+Run the supported repository checks:
+
+```bash
+script/format.sh
+script/hasscheck.sh
+```
+
+Run the test suite in a prepared development environment where possible:
+
+```bash
+python -m pytest
+```
+
+For changes that affect controller behavior, also state:
+
+- which `trovis-modbus` branch or version was used,
+- which controller model and system code number were tested,
+- which connection type and backend were used,
+- whether reading, writing, setup, reconfiguration, or recovery was verified,
+- whether the relevant documentation and translations were updated.
+
+## Keep responsibilities in the correct repository
+
+Changes to controller addresses, scaling, ranges, enum options, hydronic roles,
+sensor resolution, validation, or write rules normally belong in
+[`trovis-modbus`](https://github.com/Tom-Bom-badil/trovis-modbus).
+
+Changes to Home Assistant config flow, devices, entities, translations,
+coordinator behavior, or presentation belong in this repository.
+
+When a contribution requires changes in both repositories, reference the related
+branches or pull requests in both descriptions so that compatible versions can
+be reviewed together.
+
+## Pull-request checklist
+
+- [ ] The branch was created from the latest `develop`.
+- [ ] The pull request targets `develop`, not `main`.
+- [ ] The change covers one focused topic.
+- [ ] Safe formatting and local checks pass.
+- [ ] Available tests pass.
+- [ ] Home Assistant starts without new errors.
+- [ ] Device and entity identities remain stable unless a documented migration is intentional.
+- [ ] Writes remain protected by the controller-level **Write access** switch.
+- [ ] English and German translations are synchronized.
+- [ ] User-facing documentation is updated where necessary.
