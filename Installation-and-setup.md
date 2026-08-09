@@ -19,7 +19,7 @@ Please make sure that:
 - you know which connection type your setup uses,
 - you know the controller's **Modbus unit ID**.
 
-The usual TROVIS Modbus unit ID is **255**. You will need to change this to something **below 247** (our standard is **246), as 255 is a broadcasting address.
+The factory TROVIS Modbus unit ID is **255**. You will need to change this to something **below 247** (our standard is **246), as 255 is a broadcasting address.
 
 For a network connection you will additionally need:
 
