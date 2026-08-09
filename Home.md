@@ -4,8 +4,8 @@
 <br/>
 
 > [!NOTE]
-> This Wiki is under construction and still growing.
-> You may encounter broken links, missing information, or unfinished pages.
+> This Wiki is under construction and still growing.<br/>
+> You will encounter broken links, missing information, and/or unfinished pages.
 
 <br/>
 
