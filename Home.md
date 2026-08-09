@@ -2,28 +2,23 @@
 
 <br/>
 
-<img width="100%" alt="SAMSON TROVIS controllers" src="images/cover_pic.png" />
-
-<br/>
+<img width="100%" alt="SAMSON TROVIS controllers" src="images/cover_pic.png" /><br/><br/>
 
 > [!NOTE]
 > This Wiki is under construction and still growing.
 > You may encounter broken links, missing information, or unfinished pages.
 
-Welcome to the Home Assistant **SAMSON TROVIS 557x integration** Wiki!
-
-This project aims to make your heating controller easy to monitor and use within Home Assistant. In this Wiki, you'll find background information, setup guides, troubleshooting help, and community resources to help you get started. Use the sidebar to navigate to the area you're interested in.
+Welcome to the Home Assistant **SAMSON TROVIS 557x integration** Wiki! This project aims to make your heating controller easy to monitor and use within Home Assistant. In this Wiki, you'll find background information, setup guides, troubleshooting help, and community resources to help you get started. Use the sidebar to navigate to the area you're interested in.<br/><br/>
 
 ## Your contributions are welcome!
 
-Community participation keeps this project alive and evolving. Together, we can make TROVIS controllers an even better part of Home Assistant.
-
+Community participation keeps this project alive and evolving. Together, we can make this integration an even better part of Home Assistant, step-by-step. 
 If you would like to help us improve the integration, you can contribute with:
 
 ➡️ **your ideas** – [create a new discussion](https://github.com/Tom-Bom-badil/trovis-modbus-hass/discussions) to suggest features or improvements  
 ➡️ **coding** – check out our [developer guidelines](Development-and-testing)  
-➡️ **beta testing** – report issues and bugs in [Beta testing and reporting](Beta-testing-and-reporting)
+➡️ **beta testing** – report issues and bugs in [Beta testing and reporting](Beta-testing-and-reporting)<br/><br/>
 
-**Your feedback helps us make this integration even better for everyone!**
+**Your feedback helps us make this integration even better for everyone!**<br/><br/>
 
 **❤️ Thank you for using this integration! ❤️**
