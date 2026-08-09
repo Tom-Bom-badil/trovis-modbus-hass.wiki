@@ -2,7 +2,7 @@
 # Changes in v2026.08
 
 > [!IMPORTANT]
-> **👉 Breaking changes**<br/>
+> **❗Breaking changes ❗**<br/>
 > lorem ipsum
 
 ## 👉 New features
