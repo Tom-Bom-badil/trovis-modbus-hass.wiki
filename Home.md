@@ -10,6 +10,8 @@
 > This Wiki is under construction and still growing.
 > You may experience broken link targets, missing information etc.
 
+<br/><br/>
+
 The **SAMSON TROVIS 557x** integration connects supported heating and district-heating controllers to Home Assistant.
 
 It automatically detects the controller model, configured heating circuits and available sensors, and creates matching Home Assistant devices and entities.
