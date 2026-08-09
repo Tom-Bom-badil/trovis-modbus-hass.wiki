@@ -33,7 +33,7 @@ the functions configured in the controller.
 
 Rk1, Rk2 and Rk3 are technical controller slots. Depending on the selected
 hydronic system, they can be used as heating circuits, precontrol circuits or,
-in some configurations, as a buffer-tank circuit.
+in some configurations, as a buffer-tank circuit or solar circuit.
 
 Rk4 is reserved for **domestic hot water (DHW)**. It is only shown in Home
 Assistant when the configured hydronic system actually uses it.
@@ -46,8 +46,7 @@ circuits.
 
 ## Compatible OEM controllers
 
-A number of controllers sold by other manufacturers are based on SAMSON TROVIS
-platforms and use the same underlying controller technology.
+A number of controllers sold by other manufacturers have the same technical platform as the SAMSON TROVIS and use the same underlying controller technology. Currently these OEM models are known:
 
 | Controller | TROVIS profile | Rk1–Rk3 | Rk4 / DHW | Documented system configurations | Notes |
 | :-- | :-- | :--: | :--: | :--: | :-- |
@@ -71,9 +70,9 @@ platforms and use the same underlying controller technology.
 
 ➡️ [Help us test another controller](Beta-testing-and-reporting)
 
-## Is my controller not listed?
+## Is the controller not listed?
 
-There are additional OEM controllers on the market that may be based on a
+There may be additional OEM controllers on the market that are based on a
 supported TROVIS platform.
 
 If your controller is not listed here, please do **not** simply select another
