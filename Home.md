@@ -1,108 +1,69 @@
 # SAMSON TROVIS 557x in Home Assistant
 
-<img width="100%" alt="SAMSON TROVIS controllers" src="https://github.com/user-attachments/assets/2afe0be0-614a-4dbd-9fdc-4132434ffd36" />
+<br/>
+
+<img width="100%" alt="SAMSON TROVIS controllers" src="images/cover_pic.png" />
 
 <br/>
 
-`trovis-modbus-hass` connects SAMSON TROVIS 557x heating and district heating
-controllers to Home Assistant, including compatible OEM variants recognized by
-the underlying [`trovis-modbus`](https://github.com/Tom-Bom-badil/trovis-modbus)
-library.
+> [!NOTE]
+> This Wiki is still under construction and still growing.
+> You may experience missing link targets, missing information etc.
 
-The integration detects the controller model, configured hydronic system,
-technical control-circuit roles, and available physical sensor inputs. It then
-creates a matching Home Assistant device and entity structure without requiring
-Modbus YAML configuration.
+The **SAMSON TROVIS 557x** integration connects supported heating and district-heating controllers to Home Assistant.
 
-Home Assistant can display temperatures, pump and valve states, operating modes,
-faults, setpoints, and other controller values. Supported settings can be changed
-through normal Home Assistant entities after the controller-level **Write
-access** switch has been enabled.
+It automatically detects the controller model, configured heating circuits and available sensors, and creates matching Home Assistant devices and entities.
 
-The TROVIS controller remains responsible for the actual heating control. The
-integration is intended primarily for monitoring an already commissioned system
-and for occasional fine adjustment; it does not replace the controller logic or
-reproduce the complete TROVIS user interface.
+You can monitor temperatures, pumps, operating states and heating circuits and -when write access is enabled- adjust selected controller settings directly from Home Assistant.
 
-## Documentation
+The integration is the further development of my former SmartHomeNG Trovis plugin, that has been around since ~2017 and was working 24/7 for years in my old Home Automation system. It is also replacing the Modbus YAML configuration that I created when I was starting with HA some years ago.
 
-| Topic | Description |
-| --- | --- |
-| [[Installation and connection setup|Installation-and-Connection-Setup]] | HACS and manual installation, `modbus_connection`, TCP/RTU framing, serial URLs, and config-flow setup |
-| [[Device and entity structure|Device-and-Entity-Structure]] | Main device, Measurements, role-aware Rk devices, Solar, buffer tank, platforms, and entity-ID rules |
-| [[Writing, reconfiguration, and runtime|Writing-Reconfiguration-and-Runtime]] | Write-access protection, metadata-driven writes, reconfiguration, polling, read planning, and recovery |
-| [[Architecture and responsibilities|Architecture-and-Responsibilities]] | Boundaries between Home Assistant, this integration, `trovis-modbus`, and `modbus_connection` |
-| [[Troubleshooting]] | Connection, framing, probing, missing entities, availability, and write problems |
-| [[Development and testing|Development-and-Testing]] | Local HAOS/VS Code workflow, checks, tests, translations, and live verification |
-| [[Contributions]] | Branch structure, pull-request workflow, and contribution checklist |
-| [[Current limits and migration|Current-Limits-and-Migration]] | Deliberate scope limits and migration from earlier beta entity identities |
+## Is my controller supported?
 
-## The two parts of the solution
+The integration currently supports the following SAMSON controller models:<br/>
+**TROVIS 5573, 5573-1, 5575, 5576, 5578, 5578-E and 5579**
 
-### `trovis-modbus-hass` (this repository)
+Compatible OEM controllers based on these platforms include:<br/>
+**SAUTER EQJW126F001, EQJW146F001, EQJW146F002, EQJW246F002 and EQJW246F003**,  
+**YADOS YADO|MATIC 01, 01-0003, 03, 03-1003 and 08**, and **PEWO PCR06**.
 
-This repository contains the Home Assistant integration. It is responsible for:
+The OEM variants use the corresponding TROVIS controller profile. They are
+supported based on the currently available technical documentation.
 
-- the Home Assistant config flow,
-- selecting an existing Modbus connection,
-- creating devices and entities,
-- coordinator polling and entity availability,
-- presenting TROVIS data in Home Assistant,
-- reconfiguration and config-entry reloads.
+➡️ [See supported controllers and current test status](Supported-controllers)
 
-### `trovis-modbus`
+Note: Not every OEM variant has been tested on real hardware yet.<br/>
 
-The [`trovis-modbus`](https://github.com/Tom-Bom-badil/trovis-modbus) library is
-the source of truth for the controller-specific data model, including:
+## What can I do with the integration?
 
-- controller and hydronic profiles,
-- register and coil addresses,
-- address conversion and readable ranges,
-- data types, scaling, units, invalid values, and metadata,
-- minimum and maximum values, steps, and enum options,
-- grouped-read planning,
-- write validation, access handling, and TROVIS-specific write rules.
+Depending on your controller model and its hydraulic configuration and settings, Home Assistant can provide:
 
-The Home Assistant integration does not duplicate these device rules. It decides
-how each library datapoint is represented as a Home Assistant entity.
+- temperatures and other measured values
+- heating-circuit and domestic-hot-water status
+- pump and operating states
+- automatic detection of configured heating circuits and sensors
+- heating-curve and setpoint information
+- selected writable settings and operating modes
+- separate devices for heating circuits, domestic hot water, solar and buffer-tank functions where applicable
 
-`trovis-modbus-hass` selects an existing `modbus_connection` config entry and a
-Modbus unit ID. It does not open or close the physical transport itself.
+## Getting started
 
-## Supported controllers
+New installation?
 
-| Controller                | Rk1-Rk3 / Heating | Rk4 / DHW | Hydronic systems | Comments                             |
-| :------------------------ | :--------------: | :-----: | :--------------: | :------------------------------------|
-| SAMSON TROVIS 5573        |                2 |    x    |               29 |                                      |
-| SAMSON TROVIS 5573-1      |                2 |    x    |               29 |                                      |
-| SAMSON TROVIS 5575        |                2 |    x    |               33 |                                      |
-| SAMSON TROVIS 5576        |                2 |    x    |               52 |                                      |
-| SAMSON TROVIS 5578        |                3 |    x    |               90 |                                      |
-| SAMSON TROVIS 5578-E      |                3 |    x    |               95 |                                      |
-| SAMSON TROVIS 5579        |                3 |    x    |               85 |                                      |
-| SAUTER EQJW126F001        |                1 |         |                1 | TROVIS 5573, Rk1 and Anlage 1.0 only |
-| SAUTER EQJW146F001        |                2 |    x    |               29 | TROVIS 5573                          |
-| SAUTER EQJW146F002        |                2 |    x    |               29 | TROVIS 5573-1                        |
-| SAUTER EQJW246F002        |                3 |    x    |               90 | TROVIS 5578                          |
-| SAUTER EQJW246F003        |                3 |    x    |               95 | TROVIS 5578-E                        |
-| YADOS YADO\|MATIC 01      |                2 |    x    |               33 | TROVIS 5575                          |
-| YADOS YADO\|MATIC 01-0003 |                2 |    x    |               33 | TROVIS 5575                          |
-| YADOS YADO\|MATIC 03      |                2 |    x    |               29 | TROVIS 5573                          |
-| YADOS YADO\|MATIC 03-1003 |                2 |    x    |               29 | TROVIS 5573-1                        |
-| YADOS YADO\|MATIC 08      |                3 |    x    |               90 | TROVIS 5578-1114                     |
-| PEWO PCR06                |                2 |    x    |               33 | TROVIS 5575                          |
+➡️ [Install and set up the integration](Installation-and-setup)
 
-<sup>Note: The non-SAMSON models have not yet been tested. The figures are based on the currently available documentation.</sup>
+Not sure whether your adapter uses Modbus TCP or RTU over TCP?
 
-Other compatible OEM controllers will likely work, based on the TROVIS model identity they provide. OEM controllers return and use the corresponding TROVIS model profile and are not maintained with separate datapoint definitions.
+➡️ [Connecting your TROVIS](Connecting-your-TROVIS)
 
-Compatible OEM controllers use the corresponding TROVIS model profile rather
-than a separate Home Assistant entity implementation. The detailed OEM model
-mapping and testing status are maintained in the
-[`trovis-modbus` documentation](https://github.com/Tom-Bom-badil/trovis-modbus/wiki).
+## Understanding what Home Assistant shows
 
-## Related projects
+TROVIS controllers use terms such as **Rk1**-**Rk4**, **AF1** or **RueF1**. These terms are defined by the maker in the manuals, based on the abbreviations of German technical terms. To avoid confusion, and due to the fact that 99% of the known user-base are in fact German, we have decide to continue using those abbreviatetions also here in the integration.
 
-- [This HA integration's repository](https://github.com/Tom-Bom-badil/trovis-modbus-hass)
-- [`trovis-modbus` library](https://github.com/Tom-Bom-badil/trovis-modbus)
-- [`modbus-connection`](https://github.com/home-assistant-libs/modbus-connection)
+➡️ [Understanding your TROVIS](Understanding-your-TROVIS)
+
+## Need help?
+
+➡️ [Troubleshooting](Troubleshooting)
+
+➡️ [Beta testing and reporting](Beta-testing-and-reporting)

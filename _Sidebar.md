@@ -1,17 +1,25 @@
-### trovis-modbus-hass
+## SAMSON TROVIS 557x
 
-- [[Home]]
-- [[Installation and connection setup|Installation-and-Connection-Setup]]
-- [[Device and entity structure|Device-and-Entity-Structure]]
-- [[Writing, reconfiguration, and runtime|Writing-Reconfiguration-and-Runtime]]
-- [[Architecture and responsibilities|Architecture-and-Responsibilities]]
-- [[Troubleshooting]]
-- [[Current limits and migration|Current-Limits-and-Migration]]
+- [🏡 Home](Home)
 
-### Development
+### Getting started
+- [📋 Supported controllers](Supported-controllers)
+- [🚀 Installation and setup](Installation-and-setup)
+- [🔌 Connecting your TROVIS](Connecting-your-TROVIS)
 
-- [[Development and testing|Development-and-Testing]]
-- [[Contributions]]
+### Using the integration
+- [🏠 Your TROVIS in Home Assistant](Your-TROVIS-in-Home-Assistant)
+- [✏️ Changing settings safely](Changing-settings-safely)
+- [🔥 Understanding your TROVIS](Understanding-your-TROVIS)
+
+### Support
+- [🛠️ Troubleshooting](Troubleshooting)
+- [🧪 Beta testing and reporting](Beta-testing-and-reporting)
+
+### Technical reference
+- [🧑‍💻 Architecture and internals](Architecture-and-internals)
+- [🔢 Devices and entities](Devices-and-entities)
+- [⚙️ Development and testing](Development-and-testing)
 
 ### Related projects
 
