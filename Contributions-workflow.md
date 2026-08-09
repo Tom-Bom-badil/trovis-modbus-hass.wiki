@@ -1,4 +1,4 @@
-# Contributions
+# Contributions workflow
 
 At first - thanks for supporting this project, much appreciated!
 
@@ -106,16 +106,3 @@ coordinator behavior, or presentation belong in this repository.
 When a contribution requires changes in both repositories, reference the related
 branches or pull requests in both descriptions so that compatible versions can
 be reviewed together.
-
-## Pull-request checklist
-
-- [ ] The branch was created from the latest `develop`.
-- [ ] The pull request targets `develop`, not `main`.
-- [ ] The change covers one focused topic.
-- [ ] Safe formatting and local checks pass.
-- [ ] Available tests pass.
-- [ ] Home Assistant starts without new errors.
-- [ ] Device and entity identities remain stable unless a documented migration is intentional.
-- [ ] Writes remain protected by the controller-level **Write access** switch.
-- [ ] English and German translations are synchronized.
-- [ ] User-facing documentation is updated where necessary.
