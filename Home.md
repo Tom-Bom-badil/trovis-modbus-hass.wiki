@@ -4,13 +4,13 @@
 
 <img width="100%" alt="SAMSON TROVIS controllers" src="images/cover_pic.png" />
 
-<br/><br/>
+<br/>
 
 > [!NOTE]
 > This Wiki is under construction and still growing.
 > You may experience broken link targets, missing information etc.
 
-<br/><br/>
+<br/>
 
 The **SAMSON TROVIS 557x** integration connects supported heating and district-heating controllers to Home Assistant.
 
