@@ -1,6 +1,4 @@
 
-<br/><br/>
-
 At first - thanks for supporting this project, much appreciated!
 
 To keep things clean and avoid chaos, please follow this simple branch workflow
