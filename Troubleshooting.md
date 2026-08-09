@@ -1,4 +1,3 @@
-# Troubleshooting
 
 ## The TROVIS setup flow shows no connection
 

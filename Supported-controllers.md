@@ -63,9 +63,8 @@ A number of controllers sold by other manufacturers have the same technical plat
 
 > [!IMPORTANT]
 > The OEM models above are supported based on the currently available technical
-> documentation, but have **not yet been verified on real hardware**.
->
-> If you own one of these controllers, your feedback would be especially useful!
+> documentation, but have **not yet been verified on real hardware**. If you own
+> one of these controllers, your feedback would be especially useful!
 
 ➡️ [Help us test another controller](Beta-testing-and-reporting)
 
