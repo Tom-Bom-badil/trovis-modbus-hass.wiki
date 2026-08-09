@@ -4,8 +4,7 @@ The integration supports the SAMSON TROVIS 557x controller family as well as
 several compatible OEM controllers based on the same platforms.
 
 Which devices and entities appear in Home Assistant depends not only on the
-controller model, but also on the **system code number (Anlagenkennziffer)** and
-the functions configured in the controller.
+controller model, but also on the **hydronic system (aka system code number, Anlagenkennziffer)** and the functions configured in the controller.
 
 > [!NOTE]
 > Support means that the controller model and its documented hydronic
@@ -16,7 +15,7 @@ the functions configured in the controller.
 
 ## SAMSON TROVIS controllers
 
-| Controller | Rk1–Rk3 control circuits | Rk4 / DHW | Documented system configurations | Test status |
+| Controller | Rk1–Rk3 control circuits | Rk4 / DHW | Documented hydronic systems | Test status |
 | :-- | :--: | :--: | :--: | :-- |
 | **SAMSON TROVIS 5573** | 2 | ✓ | 29 | Supported |
 | **SAMSON TROVIS 5573-1** | 2 | ✓ | 29 | Supported |
