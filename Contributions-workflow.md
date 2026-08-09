@@ -49,6 +49,10 @@ if you want to help us develop the integration further.
       git pull
       git checkout -b develop_yourname
 
+- **Start working :)**<br/>
+
+## Some basic guidelines
+
 - **Keep your branch up to date**<br/>
   Before opening or updating a PR, please sync your branch with the latest
   `develop`.
@@ -65,44 +69,21 @@ if you want to help us develop the integration further.
   One topic per pull request is much easier to review than one huge mixed
   change.
 
-- **Short description helps a lot**<br/>
+- **A short description helps a lot**<br/>
   Please briefly describe what you changed, why you changed it, and whether you
   already tested it.
 
-**And again: Thank you for contributing!!!**
-
-## Before opening a pull request
-
-Run the supported repository checks:
-
-```bash
-script/format.sh
-script/hasscheck.sh
-```
-
-Run the test suite in a prepared development environment where possible:
-
-```bash
-python -m pytest
-```
-
-For changes that affect controller behavior, also state:
-
-- which `trovis-modbus` branch or version was used,
-- which controller model and system code number were tested,
-- which connection type and backend were used,
-- whether reading, writing, setup, reconfiguration, or recovery was verified,
-- whether the relevant documentation and translations were updated.
-
-## Keep responsibilities in the correct repository
-
-Changes to controller addresses, scaling, ranges, enum options, hydronic roles,
-sensor resolution, validation, or write rules normally belong in
-[`trovis-modbus`](https://github.com/Tom-Bom-badil/trovis-modbus).
-
-Changes to Home Assistant config flow, devices, entities, translations,
+- **Keep responsibilities in the correct repository**<br/>
+  - Changes to controller addresses, scaling, ranges, enum options, hydronic roles,sensor resolution, validation, or write rules normally belong in
+[`trovis-modbus`](https://github.com/Tom-Bom-badil/trovis-modbus),
+  - Changes to Home Assistant config flow, devices, entities, translations,
 coordinator behavior, or presentation belong in this repository.
 
-When a contribution requires changes in both repositories, reference the related
-branches or pull requests in both descriptions so that compatible versions can
-be reviewed together.
+- **Before opening a pull request: Run the supported repository checks**<br/>
+  Please run the following scripts to perform some basic quality and function checks.
+
+      script/format.sh
+      script/hasscheck.sh
+<br/>
+
+**❤️ Once more: Thank you for contributing, much appreciated!!! :) ❤️**
