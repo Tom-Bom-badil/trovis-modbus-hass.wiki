@@ -38,7 +38,7 @@ Rk4 is reserved for **domestic hot water (DHW)**. It is only shown in Home
 Assistant when the configured hydronic system actually uses it.
 
 The number in the table therefore describes what the controller hardware can
-support — it does **not** mean that every installation will show all of these
+support - it does **not** mean that every installation will show all of these
 circuits.
 
 ➡️ [Learn more about Rk1–Rk4 and your TROVIS configuration](Understanding-your-TROVIS)
@@ -49,7 +49,7 @@ A number of controllers sold by other manufacturers have the same technical plat
 
 | Controller | TROVIS profile | Rk1–Rk3 | Rk4 / DHW | Documented system configurations | Notes |
 | :-- | :-- | :--: | :--: | :--: | :-- |
-| **SAUTER EQJW126F001** | TROVIS 5573 | 1 | — | 1 | Rk1 and system 1.0 only |
+| **SAUTER EQJW126F001** | TROVIS 5573 | 1 | - | 1 | Rk1 and system 1.0 only |
 | **SAUTER EQJW146F001** | TROVIS 5573 | 2 | ✓ | 29 | |
 | **SAUTER EQJW146F002** | TROVIS 5573-1 | 2 | ✓ | 29 | |
 | **SAUTER EQJW246F002** | TROVIS 5578 | 3 | ✓ | 90 | |
