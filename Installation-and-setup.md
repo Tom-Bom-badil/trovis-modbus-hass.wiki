@@ -71,11 +71,11 @@ This applies when the TROVIS is connected directly to the Home Assistant host, f
 The recommended way to install and update the integration is through HACS.
 
 <table width="100%">
+<th>💯 One-click setup</th>
+<th>🧑‍💻 Add it manually</th>
+</tr>
 <tr>
 <td width="50%" valign="top">
-
-### One-click setup
-
 If you already use HACS, the easiest way is to open the custom repository
 directly:
 
@@ -93,7 +93,7 @@ directly:
 </td>
 <td width="50%" valign="top">
 
-### Add it manually
+
 
 If the button does not work, add the repository directly in HACS:
 
