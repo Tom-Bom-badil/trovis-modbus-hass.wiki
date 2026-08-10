@@ -62,6 +62,14 @@ All live screenshots after that (taken from `Settings > `Devices & services` > `
 
 <br/>
 
+<img width="100%" alt="image5a" src="https://github.com/user-attachments/assets/d256cabf-a297-4605-99d8-c181a6fedeba" />
+
+<br/>
+
+---
+
+<br/>
+
 <img width="100%" alt="image6" src="https://github.com/user-attachments/assets/6ec3c99f-6e01-4dc3-9fd5-1a847555d826" />
 
 <br/>
