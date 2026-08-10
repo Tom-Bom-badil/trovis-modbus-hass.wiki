@@ -15,18 +15,18 @@ if you want to help us develop the integration further.
     flowchart TB
 
     main[":main<br/>Holds current release<br/><red>Locked - *NO* PR's!</red>"]
-    develop[":develop<br/>Central mergepoint,<br/>current beta code<br/><b>Fork from here</b>"]
+    develop[":develop<br/>Central mergepoint,<br/>current beta code<br/> <b>Fork from here</b>"]
     main ~~~ develop
     develop -.->|New release version:<br/>FF merge only.| main
 
     develop_tom[":develop_tom<br/>working branch<br/>my changes go here"]
     develop_you[":your_branch_name<br/>create it from :develop<br/>your changes go here"]
-    develop_someone[":develop_someone<br/>working branch<br/>changes go here"]
-    develop_sometwo[":develop_sometwo<br/>working branch<br/>changes go here"]
-    develop <-.->|FF merge| develop_tom
+    develop_someone[":develop_someone<br/>working branch<br/>their changes go here"]
+    develop_sometwo[":develop_sometwo<br/>working branch<br/>their changes go here"]
+    develop <-.->|My FF merges| develop_tom
     develop <-.->|Your PR's| develop_you
-    develop <-.->|PR's| develop_someone
-    develop <-.->|PR's| develop_sometwo
+    develop <-.->|Their PR's| develop_someone
+    develop <-.->|Their PR's| develop_sometwo
 
 
 
