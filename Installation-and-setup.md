@@ -17,32 +17,58 @@ Please make sure that:
 
 - your controller is listed under [Supported controllers](Supported-controllers),
 - the Modbus interface of your TROVIS is available and enabled,
-- Home Assistant can reach the controller or its Modbus adapter,
-- you know which connection type your setup uses,
-- you know the controller's **Modbus unit ID**<br/>(The factory TROVIS Modbus unit ID is **255**. Change it to **246**).
+- you know the controller's **Modbus unit ID**. The factory TROVIS Modbus unit ID is **255**. Change it to **246**.
 
-For a network connection you will additionally need:
+You will also need to know which connection type your setup uses:
 
+<table>
+<tr>
+<th>🌐 Modbus TCP</th>
+<th>🌍 Remote Serial</th>
+<th>🔌 Direct Serial</th>
+</tr>
+<tr>
+<td valign="top">
+
+For a **Modbus TCP** connection you will need:
+
+- a network adapter configured for **Modbus TCP → RTU translation**,
 - the IP address or hostname,
-- the TCP port,
-- and whether the adapter uses **Modbus TCP** or **RTU over TCP**.
+- the TCP port.
 
-For a remote serial connection you will need:
+The adapter handles the translation between Modbus TCP on the network side and Modbus RTU towards the TROVIS.
 
+</td>
+<td valign="top">
+
+For a **Remote Serial** connection you will need:
+
+- a remote serial connection, for example `socket://` or `esphome://`,
 - the IP address or hostname,
-- the TCP port,
+- the TCP port, where applicable,
 - baud rate,
 - parity,
 - stop bits,
-- and data bits.
+- data bits.
 
-For a direct serial connection you will need:
+The Modbus communication remains **RTU**; only the serial connection is transported remotely.
 
-- the serial device,
+</td>
+<td valign="top">
+
+For a **Direct Serial** connection you will need:
+
+- the local serial device,
 - baud rate,
 - parity,
 - stop bits,
-- and data bits.
+- data bits.
+
+This applies when the TROVIS is connected directly to the Home Assistant host, for example through a USB-to-serial adapter.
+
+</td>
+</tr>
+</table>
 
 <br/><br/>
 
