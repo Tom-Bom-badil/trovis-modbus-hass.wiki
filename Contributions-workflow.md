@@ -14,7 +14,6 @@ if you want to help developing the integration further.
 
     main[":main 
     Holds current release
-
     Locked - *NO* PR's!"]
 
     develop[":develop
@@ -24,7 +23,7 @@ if you want to help developing the integration further.
     Fork from here!"]
 
     main ~~~ develop
-    develop -.->|New release version:<br/>FF merge only.| main
+    develop -.->|New release only:<br/>FF merge.| main
 
 
     develop_tom[":develop_tom
@@ -35,7 +34,7 @@ if you want to help developing the integration further.
     develop_you[":develop_you
     your working branch
     create from :develop
-    > your changes go here <"]
+    → your changes go here ←"]
 
     develop_someone[":develop_someone
     working branch
