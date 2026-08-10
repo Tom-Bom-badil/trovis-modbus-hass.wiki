@@ -127,7 +127,7 @@ After Home Assistant has restarted, add the integration using one of the two met
 <tr>
 <td width="50%" valign="top">
 
-### One-click setup
+### One-click setup with Home Assistant
 
 Open the TROVIS integration directly in Home Assistant:
 
