@@ -12,7 +12,7 @@ if you want to help developing the integration further.
 
     flowchart TB
 
-    main["**:main**
+    main["** :main **
     Holds current release
     Locked - *NO* PR's!"]
 
