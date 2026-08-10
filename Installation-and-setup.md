@@ -90,7 +90,7 @@ If the button does not work, add the repository directly in HACS:
 </table>
 
 <details>
-      <summary>Click here to show / hide how to install the integration manually</summary>
+      <summary><small>Click here to show / hide how to install the integration without HACS</small></summary>
       ### Manual installation without HACS
 
       HACS is strongly recommended because it also takes care of future updates.
