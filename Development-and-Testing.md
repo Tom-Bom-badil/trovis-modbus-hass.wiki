@@ -1,4 +1,6 @@
-# Development and testing
+
+> [!TIP]
+> See [[Contributions-workflow]] for the branch and pull-request workflow.
 
 ## Repository roles
 
@@ -145,5 +147,3 @@ such as `ruef`.
 A change that affects setup, device structure, entity identity, writing,
 connection behavior, or user-visible limitations should update the relevant
 Wiki page. Keep release-specific migration notes out of the permanent README.
-
-See [[Contributions]] for the branch and pull-request workflow.

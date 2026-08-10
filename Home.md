@@ -18,10 +18,10 @@ In this Wiki, you'll find background information, setup guides, troubleshooting 
 Community participation keeps this project alive and evolving. Together, we can make this integration an even better part of Home Assistant, step-by-step. 
 If you would like to help us improve the integration, you can contribute with:
 
-➡️ **your ideas** – [create a new discussion](https://github.com/Tom-Bom-badil/trovis-modbus-hass/discussions) to suggest features or improvements  
-➡️ **coding** – check out our [developer guidelines](Development-and-testing)  
-➡️ **beta testing** – report issues and bugs in [Beta testing and reporting](Beta-testing-and-reporting)<br/><br/>
+➡️ **your ideas** – create a new [discussion](https://github.com/Tom-Bom-badil/trovis-modbus-hass/discussions) to suggest features or improvements  
+➡️ **coding** – check out our [developer guidelines](./Development-and-testing)  
+➡️ **beta testing** – report issues and bugs in the [discussions](https://github.com/Tom-Bom-badil/trovis-modbus-hass/discussions), too<br/><br/>
 
-**Your feedback helps us make this integration even better for everyone!**<br/><br/>
+**Your feedback helps us to make this integration even better for everyone!**<br/><br/>
 
 **❤️ Thank you for using this integration! ❤️**

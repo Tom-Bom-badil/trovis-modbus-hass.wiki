@@ -48,7 +48,8 @@ if you want to help us develop the integration further.
       git pull
       git checkout -b develop_yourname
 
-- **Start working :)**<br/>
+- **Start working 🙂**  
+  (you can find a lot of development-related information [here](./Development-and-testing)) <br/>
 
 ## Some basic guidelines
 
