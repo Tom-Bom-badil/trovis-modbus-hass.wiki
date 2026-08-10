@@ -1,8 +1,6 @@
 
-At first - thanks for supporting this project, much appreciated!
-
-To keep things clean and avoid chaos, please follow this simple branch workflow
-if you want to help us develop the integration further.
+At first - thanks for supporting this project, much appreciated! To keep things clean and avoid chaos, please follow this simple branch workflow
+if you want to help developing the integration further.
 
 ## Branch structure
 
@@ -14,15 +12,34 @@ if you want to help us develop the integration further.
 
     flowchart TB
 
-    main[":main<br/>Holds current release<br/><red>Locked - *NO* PR's!</red>"]
-    develop[":develop<br/>Central mergepoint,<br/>current beta code<br/> <b>Fork from here</b>"]
+    main["**:main**
+    Holds current release
+    Locked - *NO* PR's!"]
+
+    develop["`**:develop**
+    Central mergepoint,
+    development + beta code
+    **Fork from here!**`"]
+
     main ~~~ develop
     develop -.->|New release version:<br/>FF merge only.| main
 
-    develop_tom[":develop_tom<br/>working branch<br/>my changes go here"]
-    develop_you[":your_branch_name<br/>create it from :develop<br/>your changes go here"]
-    develop_someone[":develop_someone<br/>working branch<br/>their changes go here"]
-    develop_sometwo[":develop_sometwo<br/>working branch<br/>their changes go here"]
+    develop_tom["**:develop_tom**
+    working branch
+    my changes go here"]
+
+    develop_you["**:your_branch_name**
+    create from :develop
+    your changes go here"]
+
+    develop_someone["**:develop_someone**
+    working branch
+    their changes go here"]
+
+    develop_sometwo["**:develop_sometwo**
+    working branch
+    their changes go here"]
+
     develop <-.->|My FF merges| develop_tom
     develop <-.->|Your PR's| develop_you
     develop <-.->|Their PR's| develop_someone
@@ -35,7 +52,7 @@ if you want to help us develop the integration further.
     style develop_you stroke:green,color:green
 ```
 
-## Contributions: Step-by-step
+## Contributions: Getting ready, step-by-step
 
 - **Fork this repository first**<br/>
   Please fork the repository and do your work in your own copy.
@@ -46,12 +63,11 @@ if you want to help us develop the integration further.
 
       git checkout develop
       git pull
-      git checkout -b develop_yourname
+      git checkout -b develop_yourname_or_title
 
-- **Start working 🙂**  
-  (you can find a lot of development-related information [here](./Development-and-testing)) <br/>
+- **Start coding 🙂**  (you can find a lot of development-related information [here](./Development-and-testing)) <br/>
 
-## Some basic guidelines
+## Some simple guidelines
 
 - **Keep your branch up to date**<br/>
   Before opening or updating a PR, please sync your branch with the latest
@@ -82,9 +98,10 @@ if you want to help us develop the integration further.
   Please briefly describe what you changed, why you changed it, and whether you
   already tested it.
 
-- **Please enable editable pull requests**<br/>
+- **Keep your pull requests editable**<br/>
   When opening the PR, keep **Allow edits by maintainers** enabled. This makes it
-  much easier to help with small fixes, cleanup or merge conflicts.
+  much easier to help with small fixes, cleanup, merge conflicts, or targeting
+  the right branch.
 
 
 **❤️ Once more: Thank you for contributing, much appreciated!!! :) ❤️**
