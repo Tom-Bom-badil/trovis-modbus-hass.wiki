@@ -1,4 +1,3 @@
-# Installation and setup
 
 Installing the integration itself only takes a few minutes. The only thing you
 need beforehand is a working Modbus connection between Home Assistant and your
@@ -10,6 +9,8 @@ TROVIS controller.
 >
 > Have a look at [Connecting your TROVIS](Connecting-your-TROVIS) first.
 
+<br/><br/>
+
 ## 📝 Before you begin
 
 Please make sure that:
@@ -18,16 +19,22 @@ Please make sure that:
 - the Modbus interface of your TROVIS is available and enabled,
 - Home Assistant can reach the controller or its Modbus adapter,
 - you know which connection type your setup uses,
-- you know the controller's **Modbus unit ID**.
-
-The usual TROVIS Modbus unit ID is **246**. If it has been changed in the
-controller, use the configured value instead.
+- you know the controller's **Modbus unit ID**<br/>(The factory TROVIS Modbus unit ID is **255**. Change it to **246**).
 
 For a network connection you will additionally need:
 
 - the IP address or hostname,
 - the TCP port,
 - and whether the adapter uses **Modbus TCP** or **RTU over TCP**.
+
+For a remote serial connection you will need:
+
+- the IP address or hostname,
+- the TCP port,
+- baud rate,
+- parity,
+- stop bits,
+- and data bits.
 
 For a direct serial connection you will need:
 
@@ -37,13 +44,7 @@ For a direct serial connection you will need:
 - stop bits,
 - and data bits.
 
-> [!NOTE]
-> You do **not** need Home Assistant's Modbus integration, Modbus YAML
-> configuration, or a separate `modbus_connection` integration.
->
-> The TROVIS integration manages its Modbus connection itself.
-
----
+<br/><br/>
 
 ## 🛠️ Step 1: Install the integration
 
@@ -53,7 +54,7 @@ The recommended way to install and update the integration is through HACS.
 <tr>
 <td width="50%" valign="top">
 
-### One-click HACS setup
+### One-click setup
 
 If you already use HACS, the easiest way is to open the custom repository
 directly:
@@ -72,7 +73,7 @@ directly:
 </td>
 <td width="50%" valign="top">
 
-### Manual HACS setup
+### Add it manually
 
 If the button does not work, add the repository directly in HACS:
 
@@ -91,46 +92,66 @@ If the button does not work, add the repository directly in HACS:
 </tr>
 </table>
 
-> [!NOTE]
-> The integration is currently distributed as a **custom HACS repository** and
-> is not yet part of the default HACS repository list.
+<details>
+      <summary>Click here to show / hide how to install the integration manually</summary>
+      ### Manual installation without HACS
 
-### Manual installation without HACS
+      HACS is strongly recommended because it also takes care of future updates.
 
-HACS is strongly recommended because it also takes care of future updates.
+      If you prefer a manual installation:
 
-If you prefer a manual installation:
+      1. Download the
+         [latest release](https://github.com/Tom-Bom-badil/trovis-modbus-hass/releases/latest).
+      2. Copy the folder
 
-1. Download the
-   [latest release](https://github.com/Tom-Bom-badil/trovis-modbus-hass/releases/latest).
-2. Copy the folder
+         ```text
+         custom_components/trovis557x
+         ```
 
-   ```text
-   custom_components/trovis557x
-   ```
+         into your Home Assistant configuration so that the resulting path is:
 
-   into your Home Assistant configuration so that the resulting path is:
+         ```text
+         /config/custom_components/trovis557x
+         ```
 
-   ```text
-   /config/custom_components/trovis557x
-   ```
+      3. Restart Home Assistant.
+</details>
 
-3. Restart Home Assistant.
-
----
+<br/><br/>
 
 ## 🛠️ Step 2: Add your TROVIS controller
 
-After Home Assistant has restarted, click:
+After Home Assistant has restarted, add the integration using one of the two methods below:
+
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### One-click setup
+
+Open the TROVIS integration directly in Home Assistant:
+
+<br/>
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=trovis557x)
 
-Or add it manually:
+<br/>
+
+This opens the setup flow for **SAMSON TROVIS 557x** directly.
+
+</td>
+<td width="50%" valign="top">
+
+### Add it manually
 
 1. Open **Settings → Devices & services**.
 2. Click **Add integration**.
 3. Search for **SAMSON TROVIS 557x**.
 4. Select the integration.
+
+</td>
+</tr>
+</table>
 
 The setup starts by asking how Home Assistant is connected to the controller:
 
