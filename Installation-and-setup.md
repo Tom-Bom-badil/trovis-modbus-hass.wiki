@@ -30,39 +30,33 @@ You will also need to know which connection type your setup uses:
 <tr>
 <td valign="top">
 
-For a **Modbus TCP** connection you will need:
+You will need:
 
 - a network adapter configured for **Modbus TCP → RTU translation**,
 - the IP address or hostname,
 - the TCP port.
 
-The adapter handles the translation between Modbus TCP on the network side and Modbus RTU towards the TROVIS.
+ The adapter must be set to act as a TCP server. It's local Modbus communication remains **RTU**, and it translates to Modbus TCP on the network side. Data bits, Parity, Stop bits are set in the adapter (always 8N1).
 
 </td>
 <td valign="top">
 
-For a **Remote Serial** connection you will need:
+You will need:
 
 - a remote serial connection, for example `socket://` or `esphome://`,
 - the IP address or hostname,
-- the TCP port, where applicable,
-- baud rate,
-- parity,
-- stop bits,
-- data bits.
+- the TCP port.
 
-The Modbus communication remains **RTU**; only the serial connection is transported remotely.
+The Modbus communication fully remains **RTU**; only the serial connection is transported remotely. Data bits, Parity, Stop bits are set on the adapter (always 8N1).
 
 </td>
 <td valign="top">
 
-For a **Direct Serial** connection you will need:
+You will need:
 
 - the local serial device,
 - baud rate,
-- parity,
-- stop bits,
-- data bits.
+- parity, stop bits, data bits (always 8N1).
 
 This applies when the TROVIS is connected directly to the Home Assistant host, for example through a USB-to-serial adapter.
 
