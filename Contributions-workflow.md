@@ -12,24 +12,27 @@ if you want to help developing the integration further.
 
     flowchart TB
 
-    main["** :main **
+    main[":main 
+
     Holds current release
     Locked - *NO* PR's!"]
 
-    develop["`**:develop**
-    Central mergepoint,
+    develop[":develop
+    central mergepoint,
     development + beta code
     **Fork from here!**`"]
 
     main ~~~ develop
     develop -.->|New release version:<br/>FF merge only.| main
 
-    develop_tom["**:develop_tom**
+    develop_tom[":develop_tom
     working branch
+
     my changes go here"]
 
-    develop_you["**:your_branch_name**
+    develop_you[":your_branch_name
     create from :develop
+    
     your changes go here"]
 
     develop_someone["**:develop_someone**
