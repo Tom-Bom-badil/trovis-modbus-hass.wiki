@@ -12,14 +12,13 @@ if you want to help developing the integration further.
 
     flowchart TB
 
-    main[":main 
+    main[":main branch
     Holds current release
     Locked - *NO* PR's!"]
 
-    develop[":develop
+    develop[":develop branch
     central mergepoint,
     development + beta code
-
     Fork from here!"]
 
     main ~~~ develop
@@ -33,7 +32,7 @@ if you want to help developing the integration further.
 
     develop_you[":develop_you
     your working branch
-    create from :develop
+    (created from :develop)
     → your changes go here ←"]
 
     develop_someone[":develop_someone
@@ -69,7 +68,7 @@ if you want to help developing the integration further.
 
       git checkout develop
       git pull
-      git checkout -b develop_yourname_or_title
+      git checkout -b develop_yourname
 
 - **Start coding 🙂**  (you can find a lot of development-related information [here](./Development-and-testing)) <br/>
 
