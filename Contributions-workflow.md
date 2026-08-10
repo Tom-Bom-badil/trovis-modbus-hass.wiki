@@ -57,33 +57,34 @@ if you want to help us develop the integration further.
   Before opening or updating a PR, please sync your branch with the latest
   `develop`.
 
+- **Keep your branch focused**<br/>
+  One topic per pull request is much easier to review than one huge mixed change.
+
+- **Keep responsibilities in the correct repository**<br/>
+  - Changes to Home Assistant's config flow, devices, entities, translations,
+    coordinator behavior, or presentation belong in this repository,
+  - Changes to controller addresses, scaling, ranges, enum options, hydronic
+    roles, sensor resolution, validation, or write rules have to go into
+    [`trovis-modbus`](https://github.com/Tom-Bom-badil/trovis-modbus) instead.
+
+- **Before opening a pull request: Run some basic checks**<br/>
+  Please run the following scripts to perform some basic quality and function checks.
+
+      script/format.sh
+      script/hasscheck.sh
+
 - **Always create your pull request against `develop`**<br/>
   All new features, fixes and experiments must go into `develop` first. The
-  `main` branch is configured to auto-reject direct PR's.
-
-- **Please enable editable pull requests**<br/>
-  When opening the PR, keep **Allow edits by maintainers** enabled. This makes it
-  much easier to help with small fixes, cleanup or merge conflicts.
-
-- **Keep your branch focused**<br/>
-  One topic per pull request is much easier to review than one huge mixed
-  change.
+  `main` branch is configured to auto-reject direct PR's, as it's main task is
+  to hold the code of the current release.
 
 - **A short description helps a lot**<br/>
   Please briefly describe what you changed, why you changed it, and whether you
   already tested it.
 
-- **Keep responsibilities in the correct repository**<br/>
-  - Changes to controller addresses, scaling, ranges, enum options, hydronic roles,sensor resolution, validation, or write rules normally belong in
-[`trovis-modbus`](https://github.com/Tom-Bom-badil/trovis-modbus),
-  - Changes to Home Assistant config flow, devices, entities, translations,
-coordinator behavior, or presentation belong in this repository.
+- **Please enable editable pull requests**<br/>
+  When opening the PR, keep **Allow edits by maintainers** enabled. This makes it
+  much easier to help with small fixes, cleanup or merge conflicts.
 
-- **Before opening a pull request: Run the supported repository checks**<br/>
-  Please run the following scripts to perform some basic quality and function checks.
-
-      script/format.sh
-      script/hasscheck.sh
-<br/>
 
 **❤️ Once more: Thank you for contributing, much appreciated!!! :) ❤️**
