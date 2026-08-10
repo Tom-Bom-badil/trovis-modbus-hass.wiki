@@ -2,7 +2,7 @@
 
 Note: The upper two screenshots are taken from the visualization of my YAML based configuration. That one is up-and-running since ~2 years now. This is where we are heading to (again).
 
-All live screenshots after that (taken from `Settings > `Devices & services` > `Samson Trovis 557x`) represent the current status of the new integration and are already implemented.
+All live screenshots after that (taken from `Settings` > `Devices & services` > `Samson Trovis 557x`) represent the current status of the new integration and are already implemented.
 
 <br/>
 
