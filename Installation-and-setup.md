@@ -28,7 +28,7 @@ You will also need to know which connection type your setup uses:
 <th>🔌 Direct Serial</th>
 </tr>
 <tr>
-<td valign="top">
+<td valign="top" width="33%">
 
 You will need:
 
@@ -39,7 +39,7 @@ You will need:
  The adapter must be set to act as a TCP server. It's local Modbus communication remains **RTU**, and it translates to Modbus TCP on the network side. Data bits, Parity, Stop bits are set in the adapter (always 8N1).
 
 </td>
-<td valign="top">
+<td valign="top" width="33%">
 
 You will need:
 
@@ -50,7 +50,7 @@ You will need:
 The Modbus communication fully remains **RTU**; only the serial connection is transported remotely. Data bits, Parity, Stop bits are set on the adapter (always 8N1).
 
 </td>
-<td valign="top">
+<td valign="top" width="33%">
 
 You will need:
 
