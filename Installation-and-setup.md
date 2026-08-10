@@ -155,7 +155,7 @@ Open the TROVIS integration directly in Home Assistant:
 
 </td>
 <td width="50%" valign="top">
-If the button does not work, add the repository directly in HACS:
+If the button does not work, add the repository directly in Home Assistant:
 
 1. Open **Settings → Devices & services**.
 2. Click **Add integration**.
