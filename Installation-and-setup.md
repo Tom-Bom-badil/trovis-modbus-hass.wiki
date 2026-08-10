@@ -127,11 +127,9 @@ After Home Assistant has restarted, add the integration using one of the two met
 <tr>
 <td width="50%" valign="top">
 
-### One-click setup with Home Assistant
+### One-click setup
 
 Open the TROVIS integration directly in Home Assistant:
-
-
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=trovis557x)
 
@@ -139,6 +137,8 @@ Open the TROVIS integration directly in Home Assistant:
 <td width="50%" valign="top">
 
 ### Add it manually
+
+If the button does not work, add the repository directly in HACS:
 
 1. Open **Settings → Devices & services**.
 2. Click **Add integration**.
