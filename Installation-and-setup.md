@@ -131,13 +131,9 @@ After Home Assistant has restarted, add the integration using one of the two met
 
 Open the TROVIS integration directly in Home Assistant:
 
-<br/>
+
 
 [![Open your Home Assistant instance and start setting up a new integration.](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=trovis557x)
-
-<br/>
-
-This opens the setup flow for **SAMSON TROVIS 557x** directly.
 
 </td>
 <td width="50%" valign="top">
@@ -153,12 +149,15 @@ This opens the setup flow for **SAMSON TROVIS 557x** directly.
 </tr>
 </table>
 
+This opens the setup flow for **SAMSON TROVIS 557x**.
+
 The setup starts by asking how Home Assistant is connected to the controller:
 
 - **Network (Modbus TCP / RTU over TCP)**
-- **Serial (Modbus RTU)**
+- **Remote Serial (Modbus RTU)**
+- **Direct Serial (Modbus RTU)**
 
----
+<br/><br/>
 
 ## 🌐 Step 3a: Network connection
 
