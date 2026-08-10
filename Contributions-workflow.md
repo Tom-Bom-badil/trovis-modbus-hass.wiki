@@ -14,11 +14,13 @@ if you want to help developing the integration further.
 
     main[":main 
     Holds current release
+
     Locked - *NO* PR's!"]
 
     develop[":develop
     central mergepoint,
     development + beta code
+
     Fork from here!"]
 
     main ~~~ develop
@@ -31,9 +33,9 @@ if you want to help developing the integration further.
     my changes go here"]
 
     develop_you[":develop_you
+    your working branch
     create from :develop
-    
-    your changes go here"]
+    > your changes go here <"]
 
     develop_someone[":develop_someone
     working branch
