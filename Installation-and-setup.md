@@ -71,6 +71,7 @@ This applies when the TROVIS is connected directly to the Home Assistant host, f
 The recommended way to install and update the integration is through HACS.
 
 <table width="100%">
+<tr>
 <th>💯 One-click setup</th>
 <th>🧑‍💻 Add it manually</th>
 </tr>
@@ -79,7 +80,7 @@ The recommended way to install and update the integration is through HACS.
 If you already use HACS, the easiest way is to open the custom repository
 directly:
 
-<br/>
+<br/><br/>
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Tom-Bom-badil&repository=trovis-modbus-hass&category=integration)
 
@@ -142,9 +143,11 @@ After Home Assistant has restarted, add the integration using one of the two met
 
 <table width="100%">
 <tr>
+<th>💯 One-click setup</th>
+<th>🧑‍💻 Add it manually</th>
+</tr>
+<tr>
 <td width="50%" valign="top">
-
-### One-click setup
 
 Open the TROVIS integration directly in Home Assistant:
 
@@ -152,9 +155,6 @@ Open the TROVIS integration directly in Home Assistant:
 
 </td>
 <td width="50%" valign="top">
-
-### Add it manually
-
 If the button does not work, add the repository directly in HACS:
 
 1. Open **Settings → Devices & services**.
@@ -166,9 +166,7 @@ If the button does not work, add the repository directly in HACS:
 </tr>
 </table>
 
-This opens the setup flow for **SAMSON TROVIS 557x**.
-
-The setup starts by asking how Home Assistant is connected to the controller:
+This opens the setup flow for **SAMSON TROVIS 557x** - it starts by asking how Home Assistant is connected to the controller:
 
 - **Network (Modbus TCP / RTU over TCP)**
 - **Remote Serial (Modbus RTU)**
