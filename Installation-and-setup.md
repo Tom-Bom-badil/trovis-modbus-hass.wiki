@@ -1,3 +1,4 @@
+# Installation and setup
 
 Installing the integration itself only takes a few minutes. The only thing you
 need beforehand is a working Modbus connection between Home Assistant and your
@@ -19,7 +20,8 @@ Please make sure that:
 - you know which connection type your setup uses,
 - you know the controller's **Modbus unit ID**.
 
-The factory TROVIS Modbus unit ID is **255**. You will need to change this to something **below 247** (our standard is **246), as 255 is a broadcasting address.
+The usual TROVIS Modbus unit ID is **246**. If it has been changed in the
+controller, use the configured value instead.
 
 For a network connection you will additionally need:
 
@@ -36,49 +38,64 @@ For a direct serial connection you will need:
 - and data bits.
 
 > [!NOTE]
-> You do **not** need to setup Home Assistant's Modbus integration, Modbus YAML
-> configuration, or any other separate integration. The TROVIS integration
-> manages the Modbus connection itself by using HA's `modbus-connection` library.
+> You do **not** need Home Assistant's Modbus integration, Modbus YAML
+> configuration, or a separate `modbus_connection` integration.
+>
+> The TROVIS integration manages its Modbus connection itself.
 
 ---
 
 ## 🛠️ Step 1: Install the integration
 
-### Recommended: Install with HACS
+The recommended way to install and update the integration is through HACS.
 
-If you already use [HACS](https://hacs.xyz/), click the button below:
+<table>
+<tr>
+<td width="50%" valign="top">
+
+### One-click HACS setup
+
+If you already use HACS, the easiest way is to open the custom repository
+directly:
+
+<br/>
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Tom-Bom-badil&repository=trovis-modbus-hass&category=integration)
 
-The integration is currently provided as a **custom HACS repository**.
+<br/>
 
-1. Open the repository in HACS using the button above.
-2. Add the repository if HACS asks you to do so.
+1. Open the repository using the button above.
+2. Add it to HACS if requested.
 3. Download the latest release of **SAMSON TROVIS 557x**.
 4. Restart Home Assistant.
 
-### Adding the repository manually to HACS
+</td>
+<td width="50%" valign="top">
 
-If the button above does not work:
+### Manual HACS setup
 
-1. Open **HACS** in Home Assistant.
-2. Open the menu for **Custom repositories**.
-3. Add:
+If the button does not work, add the repository directly in HACS:
 
-   ```text
-   https://github.com/Tom-Bom-badil/trovis-modbus-hass
-   ```
+1. Open **HACS**.
+2. Open **Custom repositories**.
+3. Enter:
+
+   `https://github.com/Tom-Bom-badil/trovis-modbus-hass`
 
 4. Select **Integration** as the repository type.
-5. Open the new **SAMSON TROVIS 557x** repository in HACS.
-6. Download the latest release.
+5. Add the repository.
+6. Download the latest release of **SAMSON TROVIS 557x**.
 7. Restart Home Assistant.
 
-> [!NOTE]
-> The exact wording of the HACS menus may differ slightly depending on your
-> HACS version.
+</td>
+</tr>
+</table>
 
-### Manual installation
+> [!NOTE]
+> The integration is currently distributed as a **custom HACS repository** and
+> is not yet part of the default HACS repository list.
+
+### Manual installation without HACS
 
 HACS is strongly recommended because it also takes care of future updates.
 
@@ -260,7 +277,7 @@ will create several linked devices, for example:
 - the TROVIS controller itself,
 - **Measurements** for detected physical sensors,
 - **Rk1**, **Rk2** and **Rk3** for the control circuits that are actually used,
-- **Rk4 - Domestic hot water** if the system includes DHW,
+- **Rk4 – Domestic hot water** if the system includes DHW,
 - **Solar** if a solar circuit is configured.
 
 Not every TROVIS installation will show all of these devices. The integration
