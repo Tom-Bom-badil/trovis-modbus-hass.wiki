@@ -7,7 +7,7 @@
 > This Wiki is under construction and still growing.<br/>
 > You will encounter broken links, missing information, and/or unfinished pages.
 
-# Home Assistant Samson Trovis 557x Wiki
+# Samson Trovis 557x Home Assistant Integration Wiki
 
 Welcome to the Home Assistant **SAMSON TROVIS 557x integration** Wiki! This project aims to make your heating controller easy to monitor and use within Home Assistant.
 
