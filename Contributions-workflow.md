@@ -15,7 +15,7 @@ if you want to help us develop the integration further.
     flowchart TB
 
     main[":main<br/>Holds current release<br/><red>Locked - *NO* PR's!</red>"]
-    develop[":develop<br/>Central mergepoint<br/>Fork from here"]
+    develop[":develop<br/>Central mergepoint,<br/>current beta code<br/><b>Fork from here</b>"]
     main ~~~ develop
     develop -.->|New release version:<br/>FF merge only.| main
 
