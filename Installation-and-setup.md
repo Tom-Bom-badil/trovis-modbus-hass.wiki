@@ -79,13 +79,10 @@ If the button does not work, add the repository directly in HACS:
 
 1. Open **HACS**.
 2. Open **Custom repositories**.
-3. Enter:
-
-   `https://github.com/Tom-Bom-badil/trovis-modbus-hass`
-
+3. Enter: `https://github.com/Tom-Bom-badil/trovis-modbus-hass`
 4. Select **Integration** as the repository type.
 5. Add the repository.
-6. Download the latest release of **SAMSON TROVIS 557x**.
+6. Download the latest release.
 7. Restart Home Assistant.
 
 </td>
