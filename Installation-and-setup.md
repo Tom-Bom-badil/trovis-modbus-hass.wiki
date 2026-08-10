@@ -50,7 +50,7 @@ For a direct serial connection you will need:
 
 The recommended way to install and update the integration is through HACS.
 
-<table>
+<table width="100%">
 <tr>
 <td width="50%" valign="top">
 
@@ -123,7 +123,7 @@ If the button does not work, add the repository directly in HACS:
 
 After Home Assistant has restarted, add the integration using one of the two methods below:
 
-<table>
+<table width="100%">
 <tr>
 <td width="50%" valign="top">
 
