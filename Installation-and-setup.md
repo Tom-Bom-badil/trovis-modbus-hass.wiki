@@ -100,6 +100,7 @@ directly with this button:
 4. Restart Home Assistant.
 
 </td>
+
 <td width="50%" valign="top">
 
 If the button does not work, add the repository manually in HACS:
