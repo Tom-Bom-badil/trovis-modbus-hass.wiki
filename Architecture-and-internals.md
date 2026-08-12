@@ -7,13 +7,19 @@ library, `modbus-connection`, and the selected Modbus backend fit together; how 
 controller is discovered and represented; and where new functionality should be
 implemented.
 
+> [!NOTE]
+> This page documents the **integration boundary and Home Assistant architecture**.
+> Detailed TROVIS device-model internals are maintained in the
+> [`trovis-modbus` wiki](https://github.com/Tom-Bom-badil/trovis-modbus/wiki)
+> so the same controller knowledge is not documented twice.
+
 ---
 
 ## 🧭 Architecture at a glance
 
 The important boundaries in the following dependency chart are:
 
-- `Home Assistant` knows how devices and entities are presented and handeled.
+- `Home Assistant` knows how devices and entities are presented and handled.
 - `trovis-modbus-hass` knows how TROVIS data become HA devices and entities.
 - `trovis-modbus` knows what each TROVIS register and coil means ("the data").
 - `modbus-connection` knows how Modbus access is abstracted and streamlined.
@@ -133,62 +139,29 @@ Repository:
 
 https://github.com/Tom-Bom-badil/trovis-modbus
 
-This is the backend-neutral TROVIS device library and the authoritative source
-for controller-specific knowledge.
+`trovis-modbus` is the backend-neutral device library and the authoritative
+source for TROVIS-specific controller knowledge.
 
-It owns:
+From the integration's point of view, the important contract is simple:
 
-- supported SAMSON and compatible OEM controller profiles,
-- controller probing,
-- hydronic system definitions,
-- Rk roles and optional subsystems,
-- physical sensor/input definitions,
-- holding-register and coil definitions,
-- manufacturer-reference to zero-based Modbus/PDU address conversion,
-- model-specific readable ranges,
-- grouped-read planning constraints,
-- data types,
-- units,
-- scaling,
-- invalid/sentinel values,
-- neutral datapoint metadata,
-- enum options,
-- numeric limits and steps,
-- derived TROVIS values and states,
-- validated reads and writes,
-- TROVIS write-access handling,
-- controller-specific write preconditions.
+- the integration provides a `modbus_connection.ModbusUnit`,
+- the library probes and represents the TROVIS controller,
+- the library exposes neutral datapoints, metadata, capabilities, and validated
+  read/write operations,
+- the integration maps that neutral model into Home Assistant.
 
-It does **not** own:
+Detailed controller profiles, hydronic topology, Rk roles, sensor/input
+resolution, register/coil definitions, address conversion, read planning,
+scaling, invalid values, write validation, and derived TROVIS values belong to
+the **`trovis-modbus` documentation** and are intentionally not duplicated here.
 
-- Home Assistant devices,
-- Home Assistant entity IDs,
-- config entries,
-- Home Assistant translations,
-- physical connection creation,
-- a concrete Modbus backend.
+Useful library references:
 
-The library receives a `modbus_connection.ModbusUnit` from its caller.
-
-That dependency direction is intentional:
-
-```text
-application
-    │
-    ├── creates a connection using any supported backend
-    │
-    └── passes ModbusUnit
-              │
-              ▼
-         trovis-modbus
-```
-
-The same TROVIS model can therefore be used by Home Assistant, the command-line
-query tool, automated tests, or another application without changing the
-controller model.
+- [Architecture and scope](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Architecture-and-Scope)
+- [Controller profiles and hydronic model](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Controller-Profiles-and-Hydronic-Model)
+- [Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing)
 
 ---
-
 ### `modbus-connection`
 
 Repository:
@@ -525,195 +498,31 @@ subsequent model construction determine or resolve:
 
 ---
 
-## 🏗️ TROVIS device model
+## 🧠 Library model boundary
 
-The TROVIS device is not represented as one flat list of thousands of registers.
+The Home Assistant integration deliberately does **not** reproduce the TROVIS
+controller model internally.
 
-The library separates controller-wide data from functional subsystems.
+`trovis-modbus` is responsible for resolving the controller-side structure,
+including controller profiles, hydronic system information, Rk roles, physical
+sensor/input assignments, available subsystems, datapoint metadata, and the
+rules required to read or write those datapoints safely.
 
-A typical logical structure is:
+The integration consumes that model and decides how it should appear in Home
+Assistant.
 
-```text
-Trovis557x
-├── controller-wide data
-├── Measurements
-├── Rk1
-├── Rk2
-├── Rk3
-├── Rk4 / domestic hot water
-├── Solar
-├── Buffer-tank extensions
-├── date/time
-└── other supported functional components
-```
+For integration development, the important rule is:
 
-The exact structure depends on controller model and hydronic configuration.
+> If a fact describes the TROVIS controller itself and would still be true in a
+> command-line application without Home Assistant, it belongs in
+> `trovis-modbus`.
 
-### Rk identity versus hydronic role
+The detailed model is documented in the library wiki:
 
-`Rk1`, `Rk2`, and `Rk3` are **technical controller slots**.
-
-They are not simply aliases for "heating circuit 1", "heating circuit 2", and
-"heating circuit 3".
-
-Depending on the configured hydronic system, a slot can have a role such as:
-
-- heating circuit,
-- pre-control/primary circuit,
-- buffer-tank circuit,
-- unused.
-
-`Rk4` is reserved for domestic hot water where the hydronic configuration uses
-it.
-
-The Rk number remains stable even when the role differs.
-
-This is important for both the library and Home Assistant identity model:
-entities are built around the technical controller structure, while visible
-names can describe the resolved role.
+- [Controller profiles and hydronic model](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Controller-Profiles-and-Hydronic-Model)
+- [Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing)
 
 ---
-
-## 🌡️ Physical sensors and `Measurements`
-
-Physical sensor inputs are deliberately kept separate from hydronic circuit
-devices.
-
-For example:
-
-```text
-AF1
-VF1
-RüF1
-RF1
-SF1
-FG1
-IMP
-```
-
-The same physical input can have different hydronic meaning depending on:
-
-- controller model,
-- wiring,
-- selected system code,
-- active functions,
-- input assignments.
-
-Therefore the integration does not permanently rename a physical sensor based on
-the current role of an Rk circuit.
-
-ASCII-safe entity IDs use forms such as `ruef`, while visible names can retain
-the manufacturer's `RüF` notation.
-
----
-
-## 🧱 `modbus_connection.model` inside `trovis-modbus`
-
-`trovis-modbus` builds on the backend-neutral modelling framework supplied by
-`modbus_connection.model`.
-
-Fields are declared as typed register or coil descriptors and then exposed as
-normal Python attributes after an update.
-
-Conceptually:
-
-```python
-class ExampleComponent(Component):
-    temperature = gauge(...)
-    operating_mode = enum(...)
-    enabled = coil(...)
-```
-
-The TROVIS wrappers add controller-specific behavior around those generic field
-types, including:
-
-- manufacturer HR/CL references,
-- address conversion,
-- TROVIS metadata,
-- limits,
-- units,
-- steps,
-- invalid values,
-- write validation,
-- packed date/time formats,
-- documented readable ranges.
-
-This is why Home Assistant entities can remain metadata-driven instead of
-carrying their own duplicate register map.
-
----
-
-## 🔢 TROVIS addressing
-
-Manufacturer documentation normally identifies datapoints using TROVIS
-references such as holding-register numbers and coil numbers.
-
-Those are **not copied directly into low-level Modbus requests**.
-
-The library converts the manufacturer reference to the zero-based address used
-on the Modbus PDU.
-
-For example, the project consistently treats TROVIS coil numbering as
-manufacturer-facing one-based numbering and converts it centrally before the
-request is sent.
-
-The rule is simple but important:
-
-> Address conversion belongs in `trovis-modbus`, never in a Home Assistant
-> entity.
-
-This prevents off-by-one fixes from being scattered across entity platforms and
-keeps documentation references readable in the device model.
-
----
-
-## 📦 Read planning and grouped reads
-
-Reading every field with a separate Modbus request would be unnecessarily slow
-and would put excessive load on older controllers and serial gateways.
-
-`modbus_connection.model` therefore pools nearby fields into block reads.
-
-The TROVIS layer further constrains that planner with its knowledge of the
-controller address space.
-
-The read plan respects:
-
-- model-specific readable ranges,
-- known unsupported gaps,
-- manufacturer block boundaries,
-- the active component layout,
-- register/coil separation,
-- the maximum request span selected for TROVIS controllers.
-
-The TROVIS implementation deliberately uses a conservative maximum block span
-rather than assuming every controller or gateway tolerates the full Modbus
-protocol maximum.
-
-Historically, a maximum span of **50 registers/coils per request** has been used
-for the TROVIS model.
-
-This has two benefits:
-
-1. fewer Modbus round trips than one-field-per-request,
-2. no blind reads across known unsupported areas.
-
-### Static read layout
-
-The field layout and grouped read plan are derived from the constructed
-component.
-
-Once a component has been built and its plan cached, normal polling does not
-continually reshape the device model.
-
-That matches the integration's static entity-discovery policy:
-
-- setup/reconfiguration decides what exists,
-- polling updates values,
-- polling does not create new Home Assistant entities.
-
----
-
 ## ⏱️ Polling and the coordinator
 
 The Home Assistant integration uses one `DataUpdateCoordinator` per TROVIS
@@ -829,36 +638,22 @@ automations.
 
 #### 2. TROVIS library validation and access handling
 
-The library remains authoritative for:
+After the Home Assistant safety gate has allowed a write, the integration hands
+the value to `trovis-modbus`.
 
-- writable state,
-- min/max values,
-- steps,
-- scaling,
-- enum options,
-- raw-value encoding,
-- access-code handling,
-- protected/special register sequences,
-- controller-specific preconditions.
+The library is authoritative for the controller-side write semantics: whether a
+datapoint is writable, its valid values, encoding, access handling, and any
+controller-specific preconditions or write sequence.
 
-A typical integration write therefore ends in the library's generic path rather
-than writing a Modbus register directly from the entity:
+The integration should therefore use the library's public write API instead of
+writing raw Modbus addresses itself.
 
-```python
-await component.async_write_datapoint(
-    field,
-    value,
-    access_code=access_code,
-)
-```
-
-The default TROVIS access code is currently `1732`, but the configured value is
-stored per controller.
+See [Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing)
+for the detailed library write model.
 
 The Home Assistant gate does not bypass the controller's own access rules.
 
 ---
-
 ## 🏠 Home Assistant device and entity mapping
 
 The Home Assistant side maps the library structure to linked devices.
@@ -1259,19 +1054,13 @@ The project intentionally tests different layers independently.
 
 ### Library tests
 
-`trovis-modbus` can be tested with a mock/in-memory `ModbusUnit`.
+Controller semantics, datapoint decoding, grouped reads, hydronic roles, and
+library-side write validation are tested in `trovis-modbus`, not duplicated in
+the Home Assistant test suite.
 
-That allows tests for:
-
-- register decoding,
-- coil behavior,
-- model ranges,
-- grouped-read planning,
-- write validation,
-- hydronic roles,
-- derived values,
-
-without requiring Home Assistant or physical hardware.
+See the library's
+[Development and contributions](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Development-and-Contributions)
+documentation for its test workflow.
 
 ### Integration tests
 
