@@ -301,12 +301,9 @@ messages.
 
 ## ❤️ Thank you & have fun with your TROVIS! ❤️
 
-
-
-
 ---
 
-Stuff / parking place
+<!-- Stuff / parking place
 
 > [!TIP]
 > Not sure whether your controller or adapter uses **Modbus TCP**, **RTU over
@@ -316,7 +313,7 @@ Stuff / parking place
 
 <br/><br/>
 
-
+ -->
 
 ---
 
@@ -375,3 +372,4 @@ The serial parameters must match the settings of the controller.
 Click **Submit**.
 
 Home Assistant will now try to communicate with the controller.
+
