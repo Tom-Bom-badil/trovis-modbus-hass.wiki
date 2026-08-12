@@ -204,7 +204,7 @@ If you use more than one TROVIS controller, give each one a different name.
 </td>
 <td valign="top" width="33%">
 
-The prefix used for the entities created for this controller. A suitable prefix is automatically suggested; it should be unique for this controller, too.
+The prefix used for all entities created for this controller. A suitable prefix is automatically suggested; it must be unique for this controller.
 
 Example: `t5578` results in entity IDs like `sensor.t5578_rk1_flow_temp`.
 
