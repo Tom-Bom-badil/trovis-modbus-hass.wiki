@@ -18,10 +18,6 @@ todo / work in progress
 
 <br/>
 
----
-
-<br/>
-
 <img width="100%" alt="image0b" src="https://github.com/user-attachments/assets/acbd7785-1c87-4038-bed4-abb73aeccbeb" />
 
 <br/>
