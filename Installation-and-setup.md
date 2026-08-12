@@ -281,8 +281,9 @@ files with those from the latest release.
 
 ➡️ [Connecting your TROVIS](Connecting-your-TROVIS)
 
----
+<br/><br/>
 
-## ❤️ Thank you & have fun with your TROVIS! ❤️
+---
+<div align="center" font-size="large"> ❤️ Thank you for using the integration - have fun with your TROVIS! ❤️ </div>
 
 ---
