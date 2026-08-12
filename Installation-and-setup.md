@@ -182,7 +182,7 @@ You do **not** need to select your TROVIS model or system configuration manually
 
 ## 🔎 Step 4: Final settings
 
-After the controller has been detected, you will be asked for three final settings:
+After the controller has been detected, you will be asked for three final settings (click **Submit** when done):
 
 <table>
 <tr>
@@ -229,8 +229,6 @@ You can find the applicable code in the controller manual; the factory default i
 </td>
 </tr>
 </table>
-
-Click **Submit** to finish the setup.
 
 <br/><br/>
 
