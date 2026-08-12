@@ -209,8 +209,8 @@ The prefix used for all entities created for this controller. A suitable prefix 
 Example: `t5578` results in entity IDs like `sensor.t5578_rk1_flow_temp`.
 
 > [!IMPORTANT]
-> It is best to choose the final entity ID prefix during this initial setup.
-> Changing it later would also change the entity IDs used in dashboards,
+> Choose wisely - changing this later would also require
+> changing all entity IDs used in your dashboards,
 > automations and scripts.
 
 </td>
