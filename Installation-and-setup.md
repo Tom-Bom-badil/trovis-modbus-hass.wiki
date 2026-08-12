@@ -90,7 +90,9 @@ The recommended way to install and update the integration is through HACS.
 If you already use HACS, the easiest way is to open the custom repository
 directly with this button:
 
-<br/>[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Tom-Bom-badil&repository=trovis-modbus-hass&category=integration)
+<br/>
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Tom-Bom-badil&repository=trovis-modbus-hass&category=integration)
 
 1. Open the repository using the button above.
 2. Add it to HACS if requested.
