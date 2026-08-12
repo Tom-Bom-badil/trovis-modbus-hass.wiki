@@ -206,7 +206,7 @@ If you use more than one TROVIS controller, give each one a different name.
 
 The prefix used for the entities created for this controller. A suitable prefix is automatically suggested; it should be unique for this controller, too.
 
-For example: `t5578`, which results in entity IDs such as `sensor.t5578_sensor_af1`.
+Example: `t5578` will result in entity IDs such as `sensor.t5578_sensor_af1`.
 
 > [!IMPORTANT]
 > It is best to choose the final entity ID prefix during this initial setup.
