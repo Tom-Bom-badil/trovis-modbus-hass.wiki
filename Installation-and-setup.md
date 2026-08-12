@@ -275,101 +275,14 @@ files with those from the latest release.
 
 <br/><br/>
 
-## 🛠️ Quick troubleshooting
-
-| Problem | What to check |
-| --- | --- |
-| Integration does not appear after installation | Restart Home Assistant and verify that the integration was installed correctly |
-| `Failed to communicate with the controller` | Host/device, port, unit ID and controller availability |
-| Network connection opens but controller is not detected | Check whether you selected **Modbus TCP** or **RTU over TCP** correctly |
-| Serial connection fails | Check serial device, baud rate, parity, stop bits and data bits |
-| Controller is detected but expected devices or entities are missing | Check the configured TROVIS system; only applicable functions are exposed |
-| Writing does not work | Check the access code and whether **Write access** is enabled |
-
-For more help:
+## 🛠️ Troubleshooting
 
 ➡️ [Troubleshooting](Troubleshooting)
 
 ➡️ [Connecting your TROVIS](Connecting-your-TROVIS)
-
-If you still cannot get the controller connected, please
-[open a discussion](https://github.com/Tom-Bom-badil/trovis-modbus-hass/discussions)
-and include your TROVIS model, connection type and relevant Home Assistant log
-messages.
 
 ---
 
 ## ❤️ Thank you & have fun with your TROVIS! ❤️
 
 ---
-
-<!-- Stuff / parking place
-
-> [!TIP]
-> Not sure whether your controller or adapter uses **Modbus TCP**, **RTU over
-> TCP** or a **serial Modbus RTU** connection?
->
-> Have a look at [Connecting your TROVIS](Connecting-your-TROVIS) first.
-
-<br/><br/>
-
- -->
-
----
-
-
-## 🌐 Step 3a: Network connection
-
-Choose **Network** when the controller is reached through an Ethernet or
-Wi-Fi connection.
-
-Enter:
-
-| Setting | Description |
-| --- | --- |
-| **Host** | IP address or hostname of the controller or Modbus adapter |
-| **Port** | TCP port; usually `502` |
-| **Protocol framing** | `Modbus TCP` or `RTU over TCP` |
-| **Modbus unit ID** | TROVIS station address; usually `246` |
-
-### Which protocol framing should I choose?
-
-Use **Modbus TCP** if the controller or gateway provides a real Modbus TCP
-server.
-
-Use **RTU over TCP** if the network adapter transparently forwards the serial
-Modbus RTU communication over a TCP connection.
-
-Both variants use an IP address and TCP port, so choosing the wrong one is a
-common source of connection problems.
-
-➡️ [More about Modbus TCP, RTU over TCP and adapters](Connecting-your-TROVIS)
-
-Click **Submit**.
-
-Home Assistant will now try to communicate with the controller.
-
----
-
-## 🔌 Step 3b: Serial connection
-
-Choose **Serial** when the TROVIS is directly connected to Home Assistant
-through a serial interface, for example a USB-to-serial adapter.
-
-Enter:
-
-| Setting | Description |
-| --- | --- |
-| **Serial device** | The serial interface connected to the TROVIS |
-| **Baud rate** | Baud rate configured in the controller |
-| **Parity** | Parity configured in the controller |
-| **Stop bits** | Number of stop bits |
-| **Data bits** | Number of data bits |
-| **Modbus unit ID** | TROVIS station address; usually `246` |
-
-The serial parameters must match the settings of the controller.
-
-Click **Submit**.
-
-Home Assistant will now try to communicate with the controller.
-
