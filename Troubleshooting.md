@@ -1,4 +1,3 @@
-# Troubleshooting
 
 ## The integration does not appear after installation
 
