@@ -33,16 +33,31 @@ The implementation deliberately separates four different kinds of knowledge:
 
 ```mermaid
 flowchart TD
-    HA["Home Assistant<br/>devices, entities, config entries"]
-    HASS["trovis-modbus-hass<br/>HA integration"]
-    LIB["trovis-modbus<br/>TROVIS device library"]
-    MC["modbus-connection<br/>ModbusUnit + model framework"]
-    TM["tmodbus<br/>runtime backend"]
-    TCP["TCP transport<br/>Modbus TCP / RTU over TCP"]
-    SERIALX["serialx<br/>serial transport"]
+    HA["Home Assistant
+    devices, entities, config entries"]
+
+    HASS["trovis-modbus-hass
+    HA integration"]
+
+    LIB["trovis-modbus
+    TROVIS device library"]
+
+    MC["modbus-connection
+    ModbusUnit + model framework"]
+
+    TM["tmodbus
+    runtime backend"]
+    
+    TCP["Modbus TCP transport"]
+    
+    SERIALX["serialx
+    serial transport"]
+
     LOCAL["Local serial device"]
-    REMOTE["Remote serial<br/>socket:// / esphome://"]
-    TROVIS["Physical TROVIS controller<br/>or gateway"]
+
+    REMOTE["Remote serial device"]
+
+    TROVIS["Physical TROVIS controller"]
 
     HA --> HASS
     HASS --> LIB
