@@ -744,194 +744,50 @@ The important architectural rule is:
 
 ---
 
-# 🕰️ How the Modbus architecture evolved
+## 🔌 Current Modbus architecture
 
-Understanding the history is useful because older issues, commits, and archived
-wiki pages may describe a different connection ownership model.
+The TROVIS integration manages its Modbus connection directly.
 
-## Phase 1: separate device library
+For each configured controller, `trovis-modbus-hass`:
 
-The most important separation existed from the beginning of the current design:
-
-```text
-Home Assistant presentation
-        │
-        ▼
-trovis-modbus
-        │
-        ▼
-Modbus
-```
-
-Controller knowledge was moved into `trovis-modbus` so it could be tested and
-used independently from Home Assistant.
-
-This remains the foundation of the project.
-
----
-
-## Phase 2: temporary Home Assistant `modbus_connection` provider
-
-During development, the project used a separate Home Assistant integration named
-`modbus_connection`.
-
-That provider integration owned:
-
-- connection config entries,
-- host/port or serial settings,
-- connection creation,
-- connection lifetime,
-- shared `ModbusUnit` objects.
-
-The TROVIS config entry only stored a reference to the provider entry and the
-TROVIS-specific unit ID and identity data.
-
-The old architecture looked like this:
-
-```mermaid
-flowchart TD
-    HA["Home Assistant entities"]
-    HASS["trovis-modbus-hass"]
-    PROVIDER["temporary HA modbus_connection provider"]
-    MC["modbus-connection library"]
-    BACKEND["backend / transport"]
-    UNIT["shared ModbusUnit"]
-    LIB["trovis-modbus"]
-    CTRL["TROVIS"]
-
-    HA --> HASS
-    HASS --> PROVIDER
-    PROVIDER --> MC
-    MC --> BACKEND
-    BACKEND --> CTRL
-    PROVIDER --> UNIT
-    UNIT --> LIB
-    HASS --> LIB
-```
-
-This design had an attractive property: several consumers could share one
-physical connection.
-
-It also kept the TROVIS integration almost completely unaware of transport
-details.
-
-However, the separate provider integration was an intermediate development
-step, not the final Home Assistant architecture.
-
----
-
-## Phase 3: current direct-connection architecture
-
-The temporary provider was removed.
-
-The current TROVIS integration:
-
-1. collects connection settings in its own config flow,
-2. stores them in its own config entry,
-3. constructs `modbus-connection` parameters,
-4. creates the concrete connection itself,
-5. selects the configured unit,
-6. injects that `ModbusUnit` into `Trovis557x`,
-7. closes the connection on config-entry unload.
-
-The important part did **not** change:
+1. stores the connection settings in its own Home Assistant config entry,
+2. creates the appropriate `modbus-connection` parameters,
+3. creates a `modbus_connection.tmodbus.ModbusConnection`,
+4. selects the configured Modbus unit using `connection.for_unit(unit_id)`,
+5. passes the resulting backend-neutral `ModbusUnit` to `Trovis557x`,
+6. keeps the connection for the lifetime of the config entry,
+7. closes it when the config entry is unloaded.
 
 ```text
-trovis-modbus still receives only ModbusUnit
-```
-
-So removing the temporary Home Assistant provider did not require the TROVIS
-register model, hydronic model, or entity structure to become backend-specific.
-
----
-
-## Config-entry migration from the provider era
-
-The integration contains a migration path for config entries created with the
-temporary provider architecture.
-
-Conceptually, migration converts:
-
-```text
-old TROVIS entry
-    └── connection_entry_id
-            │
-            ▼
-old provider config entry
-    ├── transport settings
-    └── connection details
-```
-
-into:
-
-```text
-current TROVIS entry
-    ├── transport settings
-    ├── unit ID
-    ├── name
-    ├── stable slug
-    ├── access code
-    ├── detected model
-    └── detected sensors
-```
-
-Special handling was required for the old serial `socket://HOST:PORT` model.
-
-The legacy provider represented that as a serial URL, while newer
-`modbus-connection` APIs can represent **RTU over TCP** as a first-class
-connection/framing combination.
-
-A legacy `socket://` endpoint can therefore be migrated without pretending that
-its protocol suddenly became native Modbus TCP.
-
-Unknown legacy serial URL schemes should not be guessed during automatic
-migration.
-
----
-
-## Phase 4: future shared Home Assistant Modbus helper
-
-The long-term architecture can regain shared physical connections when Home
-Assistant provides the planned shared Modbus connection API/helper.
-
-The intended migration boundary is deliberately small:
-
-```text
-CURRENT
-
+Home Assistant
+      │
+      ▼
 trovis-modbus-hass
-    └── creates ModbusConnection
-            └── ModbusUnit
-                    └── trovis-modbus
-
-
-FUTURE
-
-trovis-modbus-hass
-    └── asks Home Assistant for shared ModbusUnit
-                    └── trovis-modbus
+      │
+      ├── owns connection setup and lifecycle
+      │
+      └── creates ModbusConnection
+                    │
+                    ▼
+                 ModbusUnit
+                    │
+                    ▼
+              trovis-modbus
 ```
 
-What should remain unchanged:
+The important boundary is simple:
 
-- controller model,
-- hydronic configurations,
-- register/coil definitions,
-- entity model,
-- Rk roles,
-- sensor model,
-- write validation,
-- grouped-read rules.
+> `trovis-modbus-hass` owns the Home Assistant side of the connection, while
+> `trovis-modbus` receives only a backend-neutral `ModbusUnit`.
 
-What may change:
+This keeps the TROVIS device library independent from Home Assistant and from
+the concrete Modbus backend.
 
-- connection setup adapter,
-- config flow details,
-- connection lifecycle ownership,
-- manifest dependencies,
-- stored transport data or migration helpers.
+The integration currently uses the `tmodbus` backend through
+`modbus_connection.tmodbus`.
 
-This boundary is one of the reasons `trovis-modbus` must stay backend-neutral.
+Connection setup, probing, runtime ownership and recovery are described in the
+sections above.
 
 ---
 
@@ -1090,7 +946,6 @@ Use this table before adding controller logic to the Home Assistant layer.
 | Translation | `trovis-modbus-hass` |
 | Coordinator behavior | `trovis-modbus-hass` |
 | HA write-access UI gate | `trovis-modbus-hass` |
-| Future shared connection management | Home Assistant shared Modbus layer |
 
 A useful rule of thumb:
 
