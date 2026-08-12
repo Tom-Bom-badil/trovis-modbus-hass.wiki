@@ -20,9 +20,14 @@ The implementation deliberately separates four different kinds of knowledge:
 
 ```mermaid
 flowchart TD
-    HA["<b>Home Assistant<br>devices, entities, config entries"]
 
-    HASS["trovis-modbus-hass<br>TROVIS integration"]
+    %%{init: {"themeCSS": ".edgeLabel, .edgeLabel p { font-size: 12px !important; line-height: 1.2 !important; background-color: transparent !important; } .labelBkg { background-color: transparent !important; } .edgeLabel rect { fill: transparent !important; opacity: 0 !important; }"}}%%
+    
+    HA["Home Assistant
+    devices, entities, config entries"]
+
+    HASS["trovis-modbus-hass
+    TROVIS integration"]
 
     LIB["trovis-modbus
     TROVIS device library"]
