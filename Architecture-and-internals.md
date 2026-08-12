@@ -37,20 +37,24 @@ flowchart TD
     devices, entities, config entries"]
 
     HASS["trovis-modbus-hass
-    HA integration"]
+    TROVIS integration"]
 
     LIB["trovis-modbus
     TROVIS device library"]
 
     subgraph MC["modbus-connection"]
+
         MODEL["model framework"]
+
         UNIT["ModbusUnit
         backend-neutral API"]
+
         ADAPTER["tmodbus adapter
         modbus_connection.tmodbus"]
 
         MODEL --> UNIT
         ADAPTER --> UNIT
+
     end
 
     TM["tmodbus
@@ -59,16 +63,14 @@ flowchart TD
     SERIALX["serialx
     serial transport"]
 
-    TCPGW["Modbus TCP ↔ RTU
-    gateway"]
+    TCPGW["Modbus TCP gateway"]
 
-    REMOTE["Remote serial bridge
-    socket:// / esphome://"]
+    REMOTE["Modbus serial gateway"]
 
     LOCAL["Local serial interface"]
 
     TROVIS["TROVIS controller
-    Modbus RTU"]
+    (Modbus RTU)"]
 
     HA --> HASS
 
