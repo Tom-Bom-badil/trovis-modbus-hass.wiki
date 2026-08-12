@@ -595,133 +595,66 @@ The connection is closed when the config entry is actually unloaded.
 
 ## ✍️ Writing values
 
-Writable TROVIS datapoints can be represented by normal Home Assistant
-platforms such as:
+Writing is part of the integration architecture because it crosses the boundary
+between Home Assistant and the controller model.
 
-- `number`,
-- `select`,
-- `switch`,
-- `date`,
-- `time`,
-- `climate`,
-- `water_heater`.
-
-Not every readable datapoint is writable.
-
-### Two layers of write protection
-
-Writes pass through two different safety layers.
+Writes pass through two different safety layers:
 
 ```mermaid
 flowchart TD
     ENTITY["Home Assistant entity write"]
     GATE["Write access switch"]
-    META["trovis-modbus metadata + validation"]
-    ACCESS["TROVIS write-access sequence"]
+    LIB["trovis-modbus write API"]
     MODBUS["Modbus write"]
     CTRL["Controller"]
 
     ENTITY --> GATE
-    GATE --> META
-    META --> ACCESS
-    ACCESS --> MODBUS
+    GATE --> LIB
+    LIB --> MODBUS
     MODBUS --> CTRL
 ```
 
-#### 1. Home Assistant safety gate
-
-The controller-level **Write access** switch must be enabled before the
-integration accepts write operations.
-
-This protects users from accidental writes through dashboards, services, or
-automations.
-
-#### 2. TROVIS library validation and access handling
-
-After the Home Assistant safety gate has allowed a write, the integration hands
-the value to `trovis-modbus`.
-
-The library is authoritative for the controller-side write semantics: whether a
-datapoint is writable, its valid values, encoding, access handling, and any
-controller-specific preconditions or write sequence.
+The controller-level **Write access** switch is the Home Assistant safety gate.
+After that gate has allowed a write, `trovis-modbus` remains authoritative for
+the controller-side write semantics and validation.
 
 The integration should therefore use the library's public write API instead of
-writing raw Modbus addresses itself.
+writing raw Modbus addresses from an entity.
 
-See [Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing)
-for the detailed library write model.
+The exact Home Assistant entity platforms used for writable datapoints are
+documented in [[Devices-and-entities]].
 
-The Home Assistant gate does not bypass the controller's own access rules.
+For user-facing information about enabling and using writes, see
+[[Changing-settings-safely]].
 
----
-## 🏠 Home Assistant device and entity mapping
-
-The Home Assistant side maps the library structure to linked devices.
-
-A typical controller can appear as:
-
-```text
-SAMSON TROVIS 557x
-├── Controller
-├── Measurements
-├── Rk1 – role-dependent
-├── Rk2 – role-dependent
-├── Rk3 – role-dependent
-├── Rk4 – Domestic hot water
-└── Solar
-```
-
-Optional devices are created only when the detected controller and hydronic
-configuration make them meaningful.
-
-The integration currently uses these Home Assistant entity platforms:
-
-- `binary_sensor`
-- `climate`
-- `date`
-- `number`
-- `select`
-- `sensor`
-- `switch`
-- `time`
-- `water_heater`
-
-`climate` and `water_heater` are convenience views over the same underlying
-library datapoints. They are not separate data sources.
-
-See [[Devices-and-entities]] for the user-facing entity structure.
+For the library-side write model, see
+[Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing).
 
 ---
 
-## 🪪 Entity identity and the config-entry slug
+## 🏠 Home Assistant representation boundary
 
-Each controller receives an entity-ID prefix/slug during initial setup.
+The integration maps the neutral controller model supplied by `trovis-modbus`
+to Home Assistant devices and entities.
 
-Example:
+The architecture only defines the boundary:
 
-```text
-t5578
-```
+- `trovis-modbus` determines what controller-side components and datapoints
+  exist and what they mean,
+- `trovis-modbus-hass` decides how those components and datapoints appear as
+  Home Assistant devices and entities,
+- entity topology is established during setup or reconfiguration,
+- normal coordinator polling updates values but does not dynamically create new
+  entities.
 
-which can result in IDs such as:
+The detailed Home Assistant representation — linked devices, Rk devices,
+Measurements, entity platforms, entity-ID prefixing, optional devices and entity
+creation rules — is documented in:
 
-```text
-sensor.t5578_rk1_flow_temp
-number.t5578_rk1_room_setpoint_day
-```
+➡️ [[Devices-and-entities]]
 
-The slug is intentionally treated as stable identity data.
-
-Changing the controller display name, connection endpoint, or access code should
-not silently rename the existing Home Assistant entities.
-
-This is especially important for:
-
-- dashboards,
-- automations,
-- scripts,
-- statistics,
-- long-term history.
+Keeping those details there avoids maintaining the same device/entity model in
+two technical-reference pages.
 
 ---
 
@@ -744,29 +677,18 @@ A reconfiguration can therefore refresh:
 
 The entity-ID prefix remains stable.
 
-### Sensor retention
-
-Physical sensors discovered during a later probe are added to the known sensor
-set.
-
-Previously known sensors are retained rather than being immediately deleted
-because one probe returned no usable value.
-
-This avoids unnecessary entity churn caused by temporary sensor faults or
-transiently invalid readings.
-
-### When reconfiguration is required
-
-Normal polling only refreshes the existing model.
-
-Run **Reconfigure** after changing controller-side configuration that can affect
-the static structure, for example:
+Normal polling only refreshes the existing model. Run **Reconfigure** after
+changing controller-side configuration that can affect the static structure,
+for example:
 
 - hydronic system code,
 - sensor/input assignments,
 - relevant function blocks,
 - connection type,
 - unit ID.
+
+Entity-topology rules, including sensor retention and stable entity identity,
+are documented in [[Devices-and-entities]].
 
 ---
 
@@ -804,197 +726,6 @@ The important architectural rule is:
 > The config entry stores enough transport information to recreate the
 > connection and enough probe information to reconstruct the same stable Home
 > Assistant representation.
-
----
-
-# 🕰️ How the Modbus architecture evolved
-
-Understanding the history is useful because older issues, commits, and archived
-wiki pages may describe a different connection ownership model.
-
-## Phase 1: separate device library
-
-The most important separation existed from the beginning of the current design:
-
-```text
-Home Assistant presentation
-        │
-        ▼
-trovis-modbus
-        │
-        ▼
-Modbus
-```
-
-Controller knowledge was moved into `trovis-modbus` so it could be tested and
-used independently from Home Assistant.
-
-This remains the foundation of the project.
-
----
-
-## Phase 2: temporary Home Assistant `modbus_connection` provider
-
-During development, the project used a separate Home Assistant integration named
-`modbus_connection`.
-
-That provider integration owned:
-
-- connection config entries,
-- host/port or serial settings,
-- connection creation,
-- connection lifetime,
-- shared `ModbusUnit` objects.
-
-The TROVIS config entry only stored a reference to the provider entry and the
-TROVIS-specific unit ID and identity data.
-
-The old architecture looked like this:
-
-```mermaid
-flowchart TD
-    HA["Home Assistant entities"]
-    HASS["trovis-modbus-hass"]
-    PROVIDER["temporary HA modbus_connection provider"]
-    MC["modbus-connection library"]
-    BACKEND["backend / transport"]
-    UNIT["shared ModbusUnit"]
-    LIB["trovis-modbus"]
-    CTRL["TROVIS"]
-
-    HA --> HASS
-    HASS --> PROVIDER
-    PROVIDER --> MC
-    MC --> BACKEND
-    BACKEND --> CTRL
-    PROVIDER --> UNIT
-    UNIT --> LIB
-    HASS --> LIB
-```
-
-This design had an attractive property: several consumers could share one
-physical connection.
-
-It also kept the TROVIS integration almost completely unaware of transport
-details.
-
-However, the separate provider integration was an intermediate development
-step, not the final Home Assistant architecture.
-
----
-
-## Phase 3: current direct-connection architecture
-
-The temporary provider was removed.
-
-The current TROVIS integration:
-
-1. collects connection settings in its own config flow,
-2. stores them in its own config entry,
-3. constructs `modbus-connection` parameters,
-4. creates the concrete connection itself,
-5. selects the configured unit,
-6. injects that `ModbusUnit` into `Trovis557x`,
-7. closes the connection on config-entry unload.
-
-The important part did **not** change:
-
-```text
-trovis-modbus still receives only ModbusUnit
-```
-
-So removing the temporary Home Assistant provider did not require the TROVIS
-register model, hydronic model, or entity structure to become backend-specific.
-
----
-
-## Config-entry migration from the provider era
-
-The integration contains a migration path for config entries created with the
-temporary provider architecture.
-
-Conceptually, migration converts:
-
-```text
-old TROVIS entry
-    └── connection_entry_id
-            │
-            ▼
-old provider config entry
-    ├── transport settings
-    └── connection details
-```
-
-into:
-
-```text
-current TROVIS entry
-    ├── transport settings
-    ├── unit ID
-    ├── name
-    ├── stable slug
-    ├── access code
-    ├── detected model
-    └── detected sensors
-```
-
-Special handling was required for the old serial `socket://HOST:PORT` model.
-
-The legacy provider represented that as a serial URL, while newer
-`modbus-connection` APIs can represent **RTU over TCP** as a first-class
-connection/framing combination.
-
-A legacy `socket://` endpoint can therefore be migrated without pretending that
-its protocol suddenly became native Modbus TCP.
-
-Unknown legacy serial URL schemes should not be guessed during automatic
-migration.
-
----
-
-## Phase 4: future shared Home Assistant Modbus helper
-
-The long-term architecture can regain shared physical connections when Home
-Assistant provides the planned shared Modbus connection API/helper.
-
-The intended migration boundary is deliberately small:
-
-```text
-CURRENT
-
-trovis-modbus-hass
-    └── creates ModbusConnection
-            └── ModbusUnit
-                    └── trovis-modbus
-
-
-FUTURE
-
-trovis-modbus-hass
-    └── asks Home Assistant for shared ModbusUnit
-                    └── trovis-modbus
-```
-
-What should remain unchanged:
-
-- controller model,
-- hydronic configurations,
-- register/coil definitions,
-- entity model,
-- Rk roles,
-- sensor model,
-- write validation,
-- grouped-read rules.
-
-What may change:
-
-- connection setup adapter,
-- config flow details,
-- connection lifecycle ownership,
-- manifest dependencies,
-- stored transport data or migration helpers.
-
-This boundary is one of the reasons `trovis-modbus` must stay backend-neutral.
 
 ---
 
