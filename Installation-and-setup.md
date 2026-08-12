@@ -24,6 +24,7 @@ You will also need to know which connection type your setup uses:
 </tr>
 <tr>
 <td valign="top" width="33%">
+
 During installation, you will need:
 
 - a ser2net adapter with enabled **TCP Server** function,
