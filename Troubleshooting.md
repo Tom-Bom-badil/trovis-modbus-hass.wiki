@@ -1,41 +1,31 @@
+# Troubleshooting
 
-## The TROVIS setup flow shows no connection
+## The integration does not appear after installation
 
-Confirm that:
+Check that:
 
-- `modbus_connection` is installed,
-- at least one provider config entry exists,
-- the provider entry is enabled,
-- Home Assistant has been restarted after installing or replacing custom
-  integration files.
+- **SAMSON TROVIS 557x** is installed in HACS or under `custom_components/trovis557x`,
+- Home Assistant has been restarted after installing or replacing the integration,
+- the integration is visible under **Settings → Devices & services → Add integration**.
 
-The TROVIS flow can only select connections exposed by the provider integration.
+You do **not** need a separate Home Assistant `modbus_connection` integration or
+Modbus YAML configuration. The TROVIS integration manages its own connection.
 
 ## A Network connection exists, but controller probing fails
 
-Check whether the endpoint actually speaks native Modbus TCP with an MBAP header.
+A successful TCP connection only proves that the port is reachable. It does not
+prove that the Modbus framing matches.
 
-When the adapter only forwards raw RTU bytes, create a Serial connection using:
+Check which mode your adapter actually provides:
 
-```text
-socket://IP:PORT
-```
+- **Modbus TCP / gateway mode**: use the **Network** setup path with Modbus TCP framing,
+- **raw Modbus RTU over a TCP socket**: use RTU-over-TCP framing or a Remote Serial `socket://...` target, depending on how the adapter is configured.
 
-When the adapter supports a Modbus TCP server or RTU-gateway mode, enable that
-function and use a Network connection.
+If a `socket://IP:PORT` serial connection works while native Modbus TCP does not,
+this usually means the adapter is transparently forwarding RTU bytes rather than
+translating Modbus TCP to RTU.
 
-A successful TCP socket connection alone does not prove that the Modbus framing
-is correct.
-
-## A Serial `socket://` connection works, but Network does not
-
-This normally indicates a framing mismatch:
-
-- `socket://` uses transparent Modbus RTU over TCP,
-- Network expects native Modbus TCP or a gateway that translates it.
-
-Use the provider type that matches the payload, not merely the physical network
-transport.
+➡️ [Connecting your TROVIS](Connecting-your-TROVIS)
 
 ## The controller does not answer
 
@@ -44,13 +34,13 @@ Check:
 - controller power and wiring,
 - RS-485 polarity and termination,
 - the configured unit ID,
-- baud rate, parity, and stop bits,
+- baud rate, parity, stop bits and data bits,
 - whether another bus master is interfering,
 - whether the gateway uses the expected protocol mode,
 - firewall and TCP port settings for network connections.
 
-The usual TROVIS unit ID is `246`, but an individual controller can be configured
-differently.
+The factory TROVIS unit ID is `255`. This integration normally uses `246`, so
+make sure the controller and the integration are configured to the same value.
 
 ## The controller is detected as the wrong model
 
@@ -72,11 +62,13 @@ Examples:
 
 - Rk3 is not available on two-slot controller models,
 - Rk4 is created only when the hydronic system contains domestic hot water,
-- a `climate` entity is created only for an actual heating-circuit role,
+- a `climate` entity is created only for a heating circuit running in heating-curve mode,
 - Solar is created only for a supported solar configuration,
 - buffer-tank extensions are added only when Rk1 has the buffer-tank role.
 
 Unsupported areas are intentionally not polled.
+
+➡️ [Devices and entities](Devices-and-entities)
 
 ## A physical sensor is missing
 
@@ -94,8 +86,8 @@ configured or its value is invalid during probing.
 
 This is intentional. Physical inputs remain under the **Measurements**
 sub-device because their hydronic meaning depends on the model, system code,
-terminal assignment, functions, and parameters. The same sensor identity must
-remain stable when an Rk role changes.
+terminal assignment, functions and parameters. The same physical sensor identity
+should stay stable when an Rk role changes.
 
 ## Writes fail
 
@@ -106,11 +98,12 @@ Check:
 - whether the entity is writable for the detected model and configuration,
 - the entity's valid range, step, or option set,
 - the controller's current operating state,
-- TROVIS-specific write preconditions,
-- the provider connection state.
+- TROVIS-specific write preconditions.
 
 Review the Home Assistant log for errors from `custom_components.trovis557x`,
-`trovis_modbus`, `modbus_connection`, and the selected transport backend.
+`trovis_modbus`, `modbus_connection`, and `tmodbus`.
+
+➡️ [Changing settings safely](Changing-settings-safely)
 
 ## Values update, but a climate or water-heater entity looks incomplete
 
@@ -121,135 +114,38 @@ number, select, switch, date, and time entities.
 
 ## Entities become unavailable after a connection error
 
-The provider owns the physical connection lifecycle. After a communication
-failure following a successful poll, the TROVIS config entry schedules a reload
-and obtains a fresh shared unit from the provider.
+A temporary communication failure is handled as a failed coordinator update. The
+TROVIS config entry stays loaded, and the same `modbus-connection` object can
+reconnect on a later request.
 
-Check the provider entry first. Repeated reloads usually indicate an unresolved
-transport, framing, gateway, wiring, or controller-availability problem.
+If entities keep going unavailable, look for the underlying cause instead of
+recreating the integration entry: transport, framing, gateway mode, wiring,
+unit ID, or controller availability are the usual suspects.
 
 ## Entity IDs changed after an older beta update
 
 Earlier beta versions used `hk1` through `hk3`, `ww`, and different physical
-sensor IDs. The current structure uses `rk1` through `rk4` and sensor
-abbreviations. See [[Current limits and migration|Current-Limits-and-Migration]].
+sensor IDs. The current structure uses `rk1` through `rk4` and the documented
+sensor abbreviations.
+
+This was an older beta migration and is not part of the current setup flow.
 
 ## Useful information for a bug report
 
-Include:
+Please include:
 
 - Home Assistant version,
 - `trovis-modbus-hass` version,
 - `trovis-modbus` version,
-- `modbus_connection` and backend versions,
+- `modbus-connection` and `tmodbus` versions,
 - controller or OEM model and firmware,
 - system code number,
 - connection type and framing,
-- unit ID and serial parameters,
+- unit ID and serial parameters where relevant,
 - relevant log excerpts,
 - whether reading, writing, or only one entity is affected.
 
 Remove passwords, access codes, public addresses, and other secrets before
 posting logs.
 
-
-
-
------
-
-
-
-<!-- Stuff / parking place
-
-> [!TIP]
-> Not sure whether your controller or adapter uses **Modbus TCP**, **RTU over
-> TCP** or a **serial Modbus RTU** connection?
->
-> Have a look at [Connecting your TROVIS](Connecting-your-TROVIS) first.
-
-<br/><br/>
-
- -->
-
----
-
-
-## 🌐 Step 3a: Network connection
-
-Choose **Network** when the controller is reached through an Ethernet or
-Wi-Fi connection.
-
-Enter:
-
-| Setting | Description |
-| --- | --- |
-| **Host** | IP address or hostname of the controller or Modbus adapter |
-| **Port** | TCP port; usually `502` |
-| **Protocol framing** | `Modbus TCP` or `RTU over TCP` |
-| **Modbus unit ID** | TROVIS station address; usually `246` |
-
-### Which protocol framing should I choose?
-
-Use **Modbus TCP** if the controller or gateway provides a real Modbus TCP
-server.
-
-Use **RTU over TCP** if the network adapter transparently forwards the serial
-Modbus RTU communication over a TCP connection.
-
-Both variants use an IP address and TCP port, so choosing the wrong one is a
-common source of connection problems.
-
-➡️ [More about Modbus TCP, RTU over TCP and adapters](Connecting-your-TROVIS)
-
-Click **Submit**.
-
-Home Assistant will now try to communicate with the controller.
-
----
-
-## 🔌 Step 3b: Serial connection
-
-Choose **Serial** when the TROVIS is directly connected to Home Assistant
-through a serial interface, for example a USB-to-serial adapter.
-
-Enter:
-
-| Setting | Description |
-| --- | --- |
-| **Serial device** | The serial interface connected to the TROVIS |
-| **Baud rate** | Baud rate configured in the controller |
-| **Parity** | Parity configured in the controller |
-| **Stop bits** | Number of stop bits |
-| **Data bits** | Number of data bits |
-| **Modbus unit ID** | TROVIS station address; usually `246` |
-
-The serial parameters must match the settings of the controller.
-
-Click **Submit**.
-
-Home Assistant will now try to communicate with the controller.
-
----
-
-
-## 🛠️ Quick troubleshooting
-
-| Problem | What to check |
-| --- | --- |
-| Integration does not appear after installation | Restart Home Assistant and verify that the integration was installed correctly |
-| `Failed to communicate with the controller` | Host/device, port, unit ID and controller availability |
-| Network connection opens but controller is not detected | Check whether you selected **Modbus TCP** or **RTU over TCP** correctly |
-| Serial connection fails | Check serial device, baud rate, parity, stop bits and data bits |
-| Controller is detected but expected devices or entities are missing | Check the configured TROVIS system; only applicable functions are exposed |
-| Writing does not work | Check the access code and whether **Write access** is enabled |
-
-For more help:
-
-➡️ [Troubleshooting](Troubleshooting)
-
-➡️ [Connecting your TROVIS](Connecting-your-TROVIS)
-
-If you still cannot get the controller connected, please
-[open a discussion](https://github.com/Tom-Bom-badil/trovis-modbus-hass/discussions)
-and include your TROVIS model, connection type and relevant Home Assistant log
-messages.
+➡️ [Open a discussion](https://github.com/Tom-Bom-badil/trovis-modbus-hass/discussions)

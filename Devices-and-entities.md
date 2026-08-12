@@ -1,8 +1,9 @@
+# Devices and entities
 
-This page is the developer-oriented reference for how the **SAMSON TROVIS 557x**
-integration represents a controller as Home Assistant devices and entities.
+This page explains how the **SAMSON TROVIS 557x** integration turns a detected
+controller into Home Assistant devices and entities.
 
-It deliberately focuses on the **Home Assistant representation**. Controller
+It focuses on the **Home Assistant side** of that job. Controller
 semantics — register and coil definitions, hydronic topology, Rk roles,
 datapoint metadata and controller-specific rules — belong to `trovis-modbus`.
 
@@ -166,7 +167,7 @@ The integration currently uses these Home Assistant entity platforms:
 | `switch` | Boolean controls and integration safety controls |
 | `date` | Date values and settings |
 | `time` | Time values and settings |
-| `climate` | Convenience view for supported room-heating circuits |
+| `climate` | Convenience view for supported heating circuits running in heating-curve mode |
 | `water_heater` | Convenience view for supported DHW circuits |
 
 Not every datapoint is writable, and not every platform is present on every

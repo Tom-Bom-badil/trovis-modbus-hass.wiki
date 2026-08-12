@@ -16,18 +16,34 @@ specific to Home Assistant. The integration should consume the resulting
 metadata rather than duplicating addresses, scaling, ranges, enum options, or
 write logic.
 
+> [!TIP]
+> Moving another Home Assistant Modbus integration toward `modbus-connection`?
+> Start with [[Architecture-and-internals]]. The reusable pattern is simple:
+> build backend-neutral connection parameters, create the connection at the
+> integration boundary, select the unit with `for_unit()`, and pass that
+> `ModbusUnit` into the device model.
+
 ## Local HAOS / VS Code environment
 
 The HAOS / VS Code shell is intentionally lightweight and does not necessarily
 provide a full Home Assistant development environment.
 
-Install the local device library in editable mode when testing integration
-changes against an unreleased library branch:
+When testing integration changes against an unreleased `trovis-modbus` branch,
+prefer the local source override instead of repeatedly reinstalling the library.
+Create the gitignored file:
 
-```bash
-cd /config/dev/trovis-modbus
-python -m pip install -e .
+```text
+custom_components/trovis557x/local_dev.py
 ```
+
+with:
+
+```python
+LOCAL_TROVIS_MODBUS_SRC = "/config/dev/trovis-modbus/src"
+```
+
+After a Home Assistant restart, the integration will prefer that local source
+tree. This makes it much easier to work on both repositories side by side.
 
 Install the local checking tools when required:
 
@@ -53,7 +69,7 @@ script/hasscheck.sh
 `script/format.sh` applies safe Ruff fixes and formats the repository.
 
 `script/hasscheck.sh` verifies formatting and linting, compiles the integration
-and tests, and validates JSON files.
+and test files, and validates JSON files. It does **not** run `pytest`.
 
 ## Equivalent direct checks
 
@@ -89,7 +105,7 @@ The hardware tests complement the automated software tests. They are especially 
 
 After local checks:
 
-1. install the matching local `trovis-modbus` version,
+1. make sure the intended `trovis-modbus` source/version is active,
 2. restart Home Assistant,
 3. confirm that every configured TROVIS entry loads,
 4. check the detected model, hydronic system, Rk roles, optional subsystems, and
@@ -124,7 +140,8 @@ Prefer harmless test values and restore the original setting immediately.
 
 Changes to setup or reconfiguration should verify:
 
-- only enabled provider entries are offered,
+- Network and Serial setup paths build the expected `modbus-connection` parameters,
+- switching transport during reconfiguration does not leave stale connection settings behind,
 - the selected unit ID is validated,
 - controller probing reports a useful error,
 - display names can change without changing the stored slug,

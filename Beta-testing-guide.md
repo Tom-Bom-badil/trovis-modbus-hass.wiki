@@ -2,15 +2,15 @@
 ## Installation of beta versions & how to revert back to release
 
 > [!NOTE]
-> HACS will always replace the entire integration folder during updates, so there will be no code leftovers from the previous version. All exisiting devices, entities, recorded data etc will remain, unless explicitely addressed by the code of the new version installed.
+> HACS will always replace the entire integration folder during updates, so there will be no code leftovers from the previous version. All existing devices, entities, recorded data etc will remain, unless explicitly addressed by the code of the new version installed.
 
 **If you want to try out the latest beta, please proceed as follows:**
 
 - Go to HACS,
-- filter for `ugreen` and click the integration,
+- search for **SAMSON TROVIS 557x** and open the integration,
 - click the three-dot menu on the right, choose `Update information`,
 - click the three-dot menu again and choose `Redownload`,
-- a window will appear that lets you choose from all releases on Github,
+- a window will appear that lets you choose from all releases on GitHub,
 - pick the topmost item marked `Pre-release`,
 - choose `Download` and restart Home Assistant when asked to do so. Done.
 

@@ -31,8 +31,8 @@ controller model, but also on the **hydronic system (aka system code number, Anl
 (Regelkreis)**.
 
 Rk1, Rk2 and Rk3 are technical controller slots. Depending on the selected
-hydronic system, they can be used as heating circuits, precontrol circuits or,
-in some configurations, as a buffer-tank circuit or solar circuit.
+hydronic system, they can be used as heating circuits, pre-control circuits or,
+in some configurations, as a buffer-tank circuit. Solar is handled separately.
 
 Rk4 is reserved for **domestic hot water (DHW)**. It is only shown in Home
 Assistant when the configured hydronic system actually uses it.
@@ -66,7 +66,7 @@ A number of controllers sold by other manufacturers have the same technical plat
 > documentation, but have **not yet been verified on real hardware**. If you own
 > one of these controllers, your feedback would be especially useful!
 
-➡️ [Help us test another controller](Beta-testing-and-reporting)
+➡️ [Help us test another controller](Beta-testing-guide)
 
 ## Is the controller not listed?
 

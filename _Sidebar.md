@@ -11,13 +11,14 @@
 - [Troubleshooting](Troubleshooting)
 
 ## 🔌 Using the integration
-- [Your Trovis in Home Assistant](Your-TROVIS-in-Home-Assistant)
+- [Your TROVIS in Home Assistant](Your-TROVIS-in-Home-Assistant)
 - [Changing settings safely](Changing-settings-safely)
 - [Understanding your TROVIS](Understanding-your-TROVIS)
 
 ## 🧑‍💻 Technical reference
 - [Architecture and internals](Architecture-and-internals)
 - [Devices and entities](Devices-and-entities)
+- [Development and testing](Development-and-Testing)
 
 ## 🔢 Related projects
 

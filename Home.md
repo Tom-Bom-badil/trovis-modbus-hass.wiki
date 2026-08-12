@@ -19,7 +19,7 @@ Community participation keeps this project alive and evolving. Together, we can 
 If you would like to help us improve the integration, you can contribute with:
 
 ➡️ **your ideas** – create a new [discussion](https://github.com/Tom-Bom-badil/trovis-modbus-hass/discussions) to suggest features or improvements  
-➡️ **coding** – check out our [developer guidelines](./Development-and-testing)  
+➡️ **coding** – check out our [developer guidelines](./Development-and-Testing)  
 ➡️ **beta testing** – report issues and bugs in the [discussions](https://github.com/Tom-Bom-badil/trovis-modbus-hass/discussions), too<br/><br/>
 
 **Your feedback helps us to make this integration even better for everyone!**<br/><br/>

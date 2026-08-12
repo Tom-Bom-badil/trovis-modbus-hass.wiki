@@ -70,7 +70,7 @@ if you want to help developing the integration further.
       git pull
       git checkout -b develop_yourname
 
-- **Start coding 🙂**  (you can find a lot of development-related information [here](./Development-and-testing)) <br/>
+- **Start coding 🙂**  (you can find a lot of development-related information [here](./Development-and-Testing)) <br/>
 
 ## Some simple guidelines
 
@@ -89,7 +89,7 @@ if you want to help developing the integration further.
     [`trovis-modbus`](https://github.com/Tom-Bom-badil/trovis-modbus) instead.
 
 - **Before opening a pull request: Run some basic checks**<br/>
-  Please run the following scripts to perform some basic quality and function checks.
+  Please run the following scripts to perform the basic formatting and repository checks.
 
       script/format.sh
       script/hasscheck.sh
