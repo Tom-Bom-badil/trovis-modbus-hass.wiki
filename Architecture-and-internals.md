@@ -11,18 +11,23 @@ implemented.
 
 ## 🧭 Architecture at a glance
 
-The implementation deliberately separates four different kinds of knowledge:
+The important boundaries in the following dependency chart are:
 
-1. **Home Assistant presentation and lifecycle**
-2. **TROVIS-specific controller knowledge**
-3. **backend-neutral Modbus access**
-4. **the concrete Modbus transport**
+- `Home Assistant` knows how devices and entities are presented and handeled.
+- `trovis-modbus-hass` knows how TROVIS data become HA devices and entities.
+- `trovis-modbus` knows what each TROVIS register and coil means ("the data").
+- `modbus-connection` knows how Modbus access is abstracted and streamlined.
+- `tmodbus` knows how the actual Modbus communication is performed.
+
+No Home Assistant entity should need to know a TROVIS register address, and no
+TROVIS datapoint should need to know whether Home Assistant is talking through
+native Modbus TCP, a remote serial proxy, or a directly attached serial device.
 
 ```mermaid
 flowchart TD
 
     %%{init: {"themeCSS": ".edgeLabel, .edgeLabel p { font-size: 12px !important; line-height: 1.2 !important; background-color: transparent !important; } .labelBkg { background-color: transparent !important; } .edgeLabel rect { fill: transparent !important; opacity: 0 !important; }"}}%%
-    
+
     HA["Home Assistant
     devices, entities, config entries"]
 
@@ -80,16 +85,6 @@ flowchart TD
     REMOTE --> TROVIS
     LOCAL --> TROVIS
 ```
-
-The important boundary is:
-
-> **Home Assistant knows how a value is presented. `trovis-modbus` knows what
-> the value means. `modbus-connection` knows how Modbus is abstracted. The
-> backend knows how bytes reach the controller.**
-
-No Home Assistant entity should need to know a TROVIS register address, and no
-TROVIS datapoint should need to know whether Home Assistant is talking through
-native Modbus TCP, a remote serial proxy, or a directly attached serial device.
 
 ---
 
