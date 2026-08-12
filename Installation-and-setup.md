@@ -180,73 +180,70 @@ You do **not** need to select your TROVIS model or system configuration manually
 
 <br/><br/>
 
-## 🛠️ Step 4: Finalizing basic settings
+## 🔎 Step 4: Final settings
 
 After the controller has been detected, you will be asked for three final settings:
 
-### Unique name
+<table>
+<tr>
+<th>🏷️ Unique name</th>
+<th>🔤 Entity ID prefix</th>
+<th>🔐 Access code</th>
+</tr>
+<tr>
+<td valign="top" width="33%">
 
 The name used for the controller in Home Assistant.
 
 For example:
 
-```text
-Trovis 5578
-```
+`Trovis 5578`
 
 If you use more than one TROVIS controller, give each one a different name.
 
-### Entity ID prefix
+</td>
+<td valign="top" width="33%">
 
-The prefix used for the entities created by this controller.
+The prefix used for the entities created for this controller. A suitable prefix is automatically suggested; it should be unique for this controller, too.
 
-For example:
-
-```text
-trovis_5578
-```
-
-which results in entity IDs such as:
-
-```text
-sensor.trovis_5578_sensor_af1
-```
-
-The integration suggests a suitable prefix automatically.
+For example: `t5578`, which results in entity IDs such as `sensor.t5578_sensor_af1`.
 
 > [!IMPORTANT]
-> It is best to choose the final entity ID prefix during the initial setup.
+> It is best to choose the final entity ID prefix during this initial setup.
 > Changing it later would also change the entity IDs used in dashboards,
 > automations and scripts.
 
-### Access code
+</td>
+<td valign="top" width="33%">
 
 The TROVIS access code is used when Home Assistant is allowed to write settings
 back to the controller.
 
-You can find the applicable code in the controller documentation.
+You can find the applicable code in the controller manual; the factory default is '1732'.
 
 > [!NOTE]
 > The integration is safe to use for monitoring without enabling write access.
 > Writing to the controller requires the separate **Write access** switch in
 > Home Assistant to be enabled explicitly.
 
+</td>
+</tr>
+</table>
+
 Click **Submit** to finish the setup.
 
----
+<br/><br/>
 
 ## ✅ Step 5: Done!
 
-After setup, your TROVIS appears under:
-
-**Settings → Devices & services → SAMSON TROVIS 557x**
+After setup, your TROVIS appears under: **Settings → Devices & services → SAMSON TROVIS 557x**
 
 Depending on the controller and its configured hydronic system, Home Assistant
-will create several linked devices, for example:
+will create several linked subdevices, for example:
 
 - the TROVIS controller itself,
 - **Measurements** for detected physical sensors,
-- **Rk1**, **Rk2** and **Rk3** for the control circuits that are actually used,
+- **Rk1**, **Rk2** and **Rk3** for the heating control circuits that are actually used,
 - **Rk4 – Domestic hot water** if the system includes DHW,
 - **Solar** if a solar circuit is configured.
 
@@ -255,18 +252,17 @@ only creates the parts that are relevant to the detected controller and system.
 
 ➡️ [Learn what the devices and entities mean](Your-TROVIS-in-Home-Assistant)
 
----
+<br/><br/>
 
 ## ➕ Adding another TROVIS
 
 You can add multiple controllers to the same Home Assistant installation.
 
-Simply start **Add integration → SAMSON TROVIS 557x** again and repeat the
-setup.
+Simply start **Add integration → SAMSON TROVIS 557x** again and repeat the setup.
 
 Use a unique name and entity ID prefix for each controller.
 
----
+<br/><br/>
 
 ## 🔄 Updating the integration
 
@@ -277,7 +273,7 @@ After updating, restart Home Assistant if HACS asks you to do so.
 Manual installations must be updated manually by replacing the integration
 files with those from the latest release.
 
----
+<br/><br/>
 
 ## 🛠️ Quick troubleshooting
 
