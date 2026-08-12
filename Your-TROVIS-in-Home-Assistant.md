@@ -3,9 +3,10 @@ todo / work in progress
 ---
 
 > [!NOTE]
-> The upper two screenshots are taken from the visualization of my YAML based configuration.<br/>
+> The upper two screenshots are taken from the visualization of my YAML-based configuration.<br/>
 > It is up-and-running since ~2 years now.<br/>
-> This is where we are heading to (again); the dashboard will be made available as copy/paste example dashboard as soon as the integration is ready.
+> This is where we are heading to (again); the dashboard will be made available as<br/>
+> copy/paste example dashboard as soon as the integration is fully ready to serve it with data.
 
 All live screenshots after that (taken from `Settings` > `Devices & services` > `Samson Trovis 557x`) represent the current status of the new integration and are already implemented.
 
