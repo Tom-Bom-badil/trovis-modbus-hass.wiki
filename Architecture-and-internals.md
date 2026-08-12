@@ -42,35 +42,52 @@ flowchart TD
     LIB["trovis-modbus
     TROVIS device library"]
 
-    MC["modbus-connection
-    ModbusUnit + model framework"]
+    subgraph MC["modbus-connection"]
+        MODEL["model framework"]
+        UNIT["ModbusUnit
+        backend-neutral API"]
+        ADAPTER["tmodbus adapter
+        modbus_connection.tmodbus"]
+
+        MODEL --> UNIT
+        ADAPTER --> UNIT
+    end
 
     TM["tmodbus
-    runtime backend"]
-    
-    TCP["Modbus TCP transport"]
-    
+    Modbus backend"]
+
     SERIALX["serialx
     serial transport"]
 
-    LOCAL["Local serial device"]
+    TCPGW["Modbus TCP ↔ RTU
+    gateway"]
 
-    REMOTE["Remote serial device"]
+    REMOTE["Remote serial bridge
+    socket:// / esphome://"]
 
-    TROVIS["Physical TROVIS controller"]
+    LOCAL["Local serial interface"]
+
+    TROVIS["TROVIS controller
+    Modbus RTU"]
 
     HA --> HASS
+
     HASS --> LIB
-    LIB --> MC
-    HASS --> TM
-    TM --> MC
-    TM --> TCP
+    LIB --> MODEL
+    LIB --> UNIT
+
+    HASS --> ADAPTER
+    ADAPTER --> TM
+
+    TM --> TCPGW
     TM --> SERIALX
-    TCP --> TROVIS
-    SERIALX --> LOCAL
+
     SERIALX --> REMOTE
-    LOCAL --> TROVIS
+    SERIALX --> LOCAL
+
+    TCPGW --> TROVIS
     REMOTE --> TROVIS
+    LOCAL --> TROVIS
 ```
 
 The important boundary is:
