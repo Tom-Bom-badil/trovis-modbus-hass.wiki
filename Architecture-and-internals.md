@@ -49,8 +49,7 @@ flowchart TD
         UNIT["ModbusUnit
         backend-neutral API"]
 
-        ADAPTER["tmodbus adapter
-        modbus_connection.tmodbus"]
+        ADAPTER["tmodbus adapter<br/>modbus_connection.tmodbus"]
 
         MODEL --> UNIT
         ADAPTER --> UNIT
