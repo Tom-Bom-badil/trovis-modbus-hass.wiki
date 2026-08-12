@@ -27,7 +27,7 @@ You will also need to know which connection type your setup uses:
 
 During installation, you will need:
 
-- a ser2net adapter with **TCP Server** function,
+- a ser2net adapter with enabled **TCP Server** function,
 - the IP address or hostname,
 - the TCP port.
 
@@ -43,7 +43,7 @@ The adapter must be set to act as a TCP server. It's local serial communication 
 
 During installation, you will need:
 
-- a regular ser2net adapter or ESP,
+- a regular ser2net adapter or an ESP with ESPHome installed,
 - the IP address or hostname,
 - the TCP port.
 
