@@ -1,4 +1,3 @@
-# Architecture and internals
 
 This page is the developer-oriented technical reference for the **SAMSON TROVIS
 557x** Home Assistant integration.
@@ -21,10 +20,10 @@ The implementation deliberately separates four different kinds of knowledge:
 
 ```mermaid
 flowchart TD
-    HA["Home Assistant
+    HA["<b>Home Assistant</b>
     devices, entities, config entries"]
 
-    HASS["**trovis-modbus-hass**
+    HASS["trovis-modbus-hass
     TROVIS integration"]
 
     LIB["trovis-modbus
