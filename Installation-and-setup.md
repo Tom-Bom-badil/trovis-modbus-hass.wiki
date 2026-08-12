@@ -39,6 +39,7 @@ The adapter must be set to act as a TCP server. Its local serial communication r
 
 </td>
 <td valign="top" width="33%">
+
 During installation, you will need:
 
 - a regular ser2net adapter or an ESP with ESPHome installed,
@@ -52,6 +53,7 @@ Example connection settings:
 
 The entire Modbus communication remains **Modbus RTU**; only the serial connection is transported remotely through the network by using a socket or serialx proxy. Baud rate, data bits, parity, stop bits are set in the adapter (always 9.600 or 19200 8N1).
 </td>
+
 <td valign="top" width="33%">
 
 During installation, you will need:
