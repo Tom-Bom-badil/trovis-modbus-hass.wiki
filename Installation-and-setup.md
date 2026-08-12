@@ -5,6 +5,7 @@ need beforehand is a working Modbus connection between Home Assistant and your
 TROVIS controller.
 
 <br/>
+
 ## 📝 Before you begin
 
 Please make sure that:
