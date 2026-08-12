@@ -8,18 +8,6 @@ library, `modbus-connection`, and the selected Modbus backend fit together; how 
 controller is discovered and represented; and where new functionality should be
 implemented.
 
-> [!IMPORTANT]
-> Some older project documents refer to a separate Home Assistant
-> `modbus_connection` provider integration.
->
-> That was a **temporary architecture** used during development and is no longer
-> the current design. The TROVIS integration now stores its own connection
-> settings and owns its `modbus-connection` object.
->
-> The historical design is documented further below because it explains the
-> migration path and the intended future move to a shared Home Assistant Modbus
-> connection API.
-
 ---
 
 ## 🧭 Architecture at a glance
@@ -36,7 +24,7 @@ flowchart TD
     HA["Home Assistant
     devices, entities, config entries"]
 
-    HASS["trovis-modbus-hass
+    HASS["**trovis-modbus-hass**
     TROVIS integration"]
 
     LIB["trovis-modbus
