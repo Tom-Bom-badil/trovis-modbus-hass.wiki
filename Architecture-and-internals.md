@@ -224,9 +224,13 @@ This is the key abstraction that keeps the TROVIS device model independent from 
 
 ### `tmodbus`
 
-Repository and Documentation:
+Repository:
 
 https://github.com/wlcrs/tmodbus
+
+Documentation:
+
+https://tmodbus.readthedocs.io/latest/
 
 Home Assistant currently uses the `tmodbus` backend through `modbus-connection`.
 
