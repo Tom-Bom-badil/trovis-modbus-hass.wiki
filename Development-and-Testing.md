@@ -2,26 +2,47 @@
 > [!TIP]
 > See [[Contributions-workflow]] for the branch and pull-request workflow.
 
-## Repository roles
+## Before changing code
 
-Development normally involves two repositories:
+The ownership rules are maintained in [[Architecture-and-internals]] rather than
+repeated on every developer page.
 
-- `trovis-modbus` for the controller-specific model, metadata, validation, and
-  read/write behavior,
-- `trovis-modbus-hass` for Home Assistant config flow, devices, entities,
-  translations, coordinator behavior, and presentation.
-
-A controller rule should be implemented in `trovis-modbus` whenever it is not
-specific to Home Assistant. The integration should consume the resulting
-metadata rather than duplicating addresses, scaling, ranges, enum options, or
-write logic.
+Use the routing table there to decide whether a change belongs in
+`trovis-modbus-hass`, `trovis-modbus`, `modbus-connection`, `tmodbus`, or
+`serialx`.
 
 > [!TIP]
 > Moving another Home Assistant Modbus integration toward `modbus-connection`?
-> Start with [[Architecture-and-internals]]. The reusable pattern is simple:
-> build backend-neutral connection parameters, create the connection at the
-> integration boundary, select the unit with `for_unit()`, and pass that
-> `ModbusUnit` into the device model.
+> Start with [[Architecture-and-internals]], then continue with
+> [[Connections-and-transports]].
+
+## What is tested where
+
+The project intentionally tests each layer where that layer is owned.
+
+### `trovis-modbus`
+
+Controller semantics, datapoint decoding, grouped reads, hydronic roles and
+library-side write validation are tested in the library repository.
+
+See the library's
+[Development and contributions](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Development-and-Contributions)
+page for its test workflow.
+
+### `trovis-modbus-hass`
+
+The integration test suite focuses on Home Assistant-specific behavior such as:
+
+- config flow and reconfiguration,
+- device and entity creation,
+- entity gating and identity,
+- the Write access gate,
+- translations,
+- coordinator behavior,
+- connection lifecycle at the integration boundary.
+
+Real-controller tests complement both repositories where mocks cannot fully
+prove controller behavior.
 
 ## Local HAOS / VS Code environment
 
@@ -44,6 +65,28 @@ LOCAL_TROVIS_MODBUS_SRC = "/config/dev/trovis-modbus/src"
 
 After a Home Assistant restart, the integration will prefer that local source
 tree. This makes it much easier to work on both repositories side by side.
+
+When checking dependency upgrades, remember that
+`importlib.metadata.version("trovis-modbus")` reports the installed distribution
+version. With the local source override active, the imported source tree can be
+newer than that version string.
+
+A temporary runtime diagnostic can be useful:
+
+```python
+from importlib.metadata import version
+
+_LOGGER.warning(
+    "TROVIS stack: trovis-modbus=%s, modbus-connection=%s, tmodbus=%s",
+    version("trovis-modbus"),
+    version("modbus-connection"),
+    version("tmodbus"),
+)
+```
+
+Keep that kind of diagnostic at `WARNING` only while testing; it is not intended
+as permanent normal logging.
+
 
 Install the local checking tools when required:
 
@@ -120,21 +163,17 @@ After local checks:
 Use additional care with a controller operating a live heating installation.
 Prefer harmless test values and restore the original setting immediately.
 
-## Entity implementation rules
+## Implementation rules
 
-- Use `trovis-modbus` metadata as the source of truth.
-- Do not hard-code register or coil addresses in Home Assistant entities.
-- Do not duplicate min/max values, steps, scaling, invalid values, or enum
-  options.
-- Create entities only for the detected model, hydronic role, and optional
-  subsystem.
-- Keep physical sensors under the Measurements sub-device.
-- Keep Rk slot identity stable even when the hydronic role changes.
-- Use normal Home Assistant entities as the primary representation.
-- Treat `climate` and `water_heater` as convenience views over existing values.
-- Route all writes through the generic library write path and the **Write
-  access** gate.
-- Do not create or manage a second physical Modbus connection.
+Do not maintain a second copy of the architecture rules here.
+
+Use the dedicated references instead:
+
+- [[Architecture-and-internals]] — project ownership and boundaries
+- [[Connections-and-transports]] — connection ownership
+- [[Devices-and-entities]] — device/entity mapping and static topology
+- [[Writing-and-write-access]] — write path and safety gate
+- [[Coordinator-and-runtime-updates]] — polling and runtime recovery
 
 ## Config-flow and identity checks
 

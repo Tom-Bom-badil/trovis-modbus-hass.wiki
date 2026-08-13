@@ -1,6 +1,4 @@
 
-<br/>
-
 This page is the developer-oriented technical reference for the **SAMSON TROVIS
 557x** Home Assistant integration.
 
@@ -15,7 +13,7 @@ implemented.
 > [`trovis-modbus` wiki](https://github.com/Tom-Bom-badil/trovis-modbus/wiki)
 > so the same controller knowledge is not documented twice.
 
-<br/><br/>
+---
 
 ## 🧭 Architecture at a glance
 
@@ -94,8 +92,9 @@ flowchart TD
     LOCAL -->|"Modbus RTU"| TROVIS
 ```
 
-<br/><br/>
+---
 
+<br/><br/>
 ## 🧩 Project and dependency layers
 
 <table>
@@ -104,7 +103,7 @@ flowchart TD
 
 ### `trovis-modbus-hass`
 
-Repository and Documentation (Wiki):
+Repository:
 
 https://github.com/Tom-Bom-badil/trovis-modbus-hass
 
@@ -142,24 +141,26 @@ It should **not** own:
 
 ### `trovis-modbus`
 
-Repository and Documentation (Wiki):
+Repository:
 
 https://github.com/Tom-Bom-badil/trovis-modbus
 
-This is the backend-neutral TROVIS device library and the authoritative source for controller-specific knowledge. It receives a `modbus_connection.ModbusUnit` from its caller. The same TROVIS model can therefore be used by Home Assistant, the command-line query tool, automated tests, or another application without changing the controller model.
+This is the backend-neutral TROVIS device library and the authoritative source for controller-specific knowledge.
 
-The library owns:
+It owns:
 
-- profiles of the supported controllers,
+- supported SAMSON and compatible OEM controller profiles,
 - controller probing,
 - hydronic system definitions,
 - Rk roles and optional subsystems,
 - physical sensor/input definitions,
 - holding-register and coil definitions,
-- zero-based Modbus/PDU address conversion,
+- manufacturer-reference to zero-based Modbus/PDU address conversion,
 - model-specific readable ranges,
 - grouped-read planning constraints,
-- data types, units and scaling,
+- data types,
+- units,
+- scaling,
 - invalid/sentinel values,
 - neutral datapoint metadata,
 - enum options,
@@ -177,6 +178,23 @@ It does **not** own:
 - Home Assistant translations,
 - physical connection creation,
 - a concrete Modbus backend.
+
+The library receives a `modbus_connection.ModbusUnit` from its caller.
+
+That dependency direction is intentional:
+
+```text
+application
+    │
+    ├── creates a connection using any supported backend
+    │
+    └── passes ModbusUnit
+              │
+              ▼
+         trovis-modbus
+```
+
+The same TROVIS model can therefore be used by Home Assistant, the command-line query tool, automated tests, or another application without changing the controller model.
 
 </td>
 </tr>
@@ -226,14 +244,6 @@ This is the key abstraction that keeps the TROVIS device model independent from 
 
 ### `tmodbus`
 
-Repository:
-
-https://github.com/wlcrs/tmodbus
-
-Documentation:
-
-https://tmodbus.readthedocs.io/latest/
-
 Home Assistant currently uses the `tmodbus` backend through `modbus-connection`.
 
 `tmodbus` provides the actual asynchronous Modbus client implementation used at runtime by the integration.
@@ -253,14 +263,6 @@ The TROVIS library itself does not import or depend on `tmodbus` directly.
 
 ### `serialx`
 
-Repository:
-
-https://github.com/puddly/serialx
-
-Documentation:
-
-https://puddly.github.io/serialx/
-
 `serialx` is below the Modbus layer.
 
 For this project it is relevant for:
@@ -277,7 +279,6 @@ The important distinction is that these remain **serial Modbus RTU connections**
 </table>
 
 <br/><br/>
-
 ## 🔀 Why `modbus-connection` is useful here
 
 > [!TIP]
@@ -347,211 +348,9 @@ That split is deliberate. A change in the Home Assistant transport stack should
 not require changes to register definitions, hydronic configurations, or entity
 logic.
 
-<br/><br/>
-
-## 🔌 Connection types
-
-The user-facing setup offers three connection families.
-
-<table>
-<tr>
-<th>🌐 Modbus TCP</th>
-<th>🛜 Remote Serial</th>
-<th>🔌 Direct Serial</th>
-</tr>
-<tr>
-<td valign="top" width="33%">
-
-The network endpoint speaks **Modbus TCP**.
-
-A typical TROVIS setup uses a serial-to-Ethernet adapter that translates between
-Modbus TCP on the network side and Modbus RTU on the controller side.
-
-Typical information:
-
-- host/IP,
-- TCP port,
-- Modbus unit ID.
-
-The network payload uses the Modbus TCP framing/MBAP model.
-
-</td>
-<td valign="top" width="33%">
-
-The Modbus protocol remains **RTU**, but the serial connection is transported
-over the network.
-
-Typical targets include:
-
-- `socket://...`
-- `esphome://...`
-
-Serial parameters still matter because the remote endpoint ultimately drives a
-UART/serial bus.
-
-A plain TCP socket carrying RTU frames is **not** native Modbus TCP.
-
-</td>
-<td valign="top" width="33%">
-
-The TROVIS is connected to a local serial device visible to the Home Assistant
-host.
-
-Typical targets include:
-
-- `/dev/ttyUSB0`
-- another local TTY exposed to Home Assistant.
-
-The protocol is Modbus RTU and baud rate, parity, stop bits, and data bits must
-match the controller.
-
-</td>
-</tr>
-</table>
-
-See [[Connecting-your-TROVIS]] for the user-facing connection guide.
-
-> [!NOTE]
-> The config flow itself has two technical parameter families: **Network** uses
-> `ModbusTcpParams` (with Modbus TCP or RTU-over-TCP framing), while **Serial**
-> uses `ModbusSerialParams`. A Serial target can be local or remote, for example
-> `socket://...` or `esphome://...`.
+---
 
 <br/><br/>
-
-## 🔁 Connection ownership and lifecycle
-
-### One connection per TROVIS config entry
-
-The current integration stores the selected transport settings directly in the
-TROVIS config entry.
-
-At runtime, one TROVIS config entry creates one `ModbusConnection`, selects one
-unit ID, and hands that unit to one `Trovis557x` instance.
-
-All Home Assistant entities belonging to that config entry share the same
-controller object and therefore the same Modbus unit.
-
-Individual entities never create their own connections.
-
-> [!NOTE]
-> `modbus-connection` itself is designed so one physical connection can serve
-> multiple unit IDs.
->
-> The current TROVIS integration does not yet provide a cross-config-entry
-> shared-connection registry. Connection sharing between different integrations
-> or different TROVIS config entries is expected to become a Home Assistant
-> responsibility when the shared Modbus helper/API is available.
-
-<br/><br/>
-
-### Runtime setup sequence
-
-Conceptually, `async_setup_entry()` does this:
-
-```mermaid
-flowchart TD
-    ENTRY["TROVIS config entry"]
-    PARAMS["Build Modbus connection parameters"]
-    CONN["Create ModbusConnection"]
-    UNIT["Select unit ID"]
-    DEVICE["Create Trovis557x"]
-    COORD["Create coordinator"]
-    REFRESH["First controller refresh"]
-    PLATFORMS["Load HA entity platforms"]
-
-    ENTRY --> PARAMS
-    PARAMS --> CONN
-    CONN --> UNIT
-    UNIT --> DEVICE
-    DEVICE --> COORD
-    COORD --> REFRESH
-    REFRESH --> PLATFORMS
-```
-
-The connection object belongs to the config-entry lifetime.
-
-When the entry is unloaded, the integration closes the connection.
-
-<br/><br/>
-
-### Lazy connection opening
-
-With the current `modbus-connection` 4.x architecture, constructing the
-connection object is separate from performing Modbus I/O.
-
-This is useful because the setup code can build:
-
-```python
-connection = ModbusConnection(params)
-unit = connection.for_unit(unit_id)
-```
-
-without duplicating transport-specific connect handling throughout the
-integration.
-
-The first actual Modbus request establishes the usable transport as required by
-the backend.
-
-A dropped connection is treated as a communication failure, not as a reason to
-rebuild the entire Home Assistant config entry.
-
-<br/><br/>
-
-## 🔎 Controller setup and probing
-
-The setup flow does not ask the user to manually select the TROVIS model or
-hydronic system.
-
-Instead, the integration first establishes a temporary communication path and
-uses:
-
-```python
-await Trovis557x.async_probe(unit)
-```
-
-The probe determines the controller information required to build the final
-device model.
-
-The setup path is conceptually:
-
-```mermaid
-flowchart TD
-    USER["Connection data + unit ID"]
-    TEMP["Temporary Modbus connection"]
-    UNIT["ModbusUnit"]
-    PROBE["Trovis557x.async_probe"]
-    MODEL["Controller model"]
-    SENSORS["Detected physical inputs"]
-    FINAL["Name + entity prefix + access code"]
-    ENTRY["Home Assistant config entry"]
-
-    USER --> TEMP
-    TEMP --> UNIT
-    UNIT --> PROBE
-    PROBE --> MODEL
-    PROBE --> SENSORS
-    MODEL --> FINAL
-    SENSORS --> FINAL
-    FINAL --> ENTRY
-```
-
-The final config entry stores enough information to reconstruct the runtime
-device without forcing every entity platform to probe the controller again.
-
-Depending on the current implementation and library version, the probe and
-subsequent model construction determine or resolve:
-
-- controller model,
-- applicable model profile,
-- physical sensor/input availability,
-- hydronic system,
-- Rk roles,
-- optional subsystems,
-- datapoints that are meaningful for the detected installation.
-
-<br/><br/>
-
 ## 🧠 Library model boundary
 
 The Home Assistant integration deliberately does **not** reproduce the TROVIS
@@ -576,391 +375,9 @@ The detailed model is documented in the library wiki:
 - [Controller profiles and hydronic model](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Controller-Profiles-and-Hydronic-Model)
 - [Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing)
 
-<br/><br/>
-
-## ⏱️ Polling and the coordinator
-
-The Home Assistant integration uses one `DataUpdateCoordinator` per TROVIS
-config entry.
-
-The current integration polls the controller at a fixed interval of **60
-seconds**.
-
-The coordinator:
-
-1. calls the shared `Trovis557x` instance,
-2. lets the library perform the planned grouped reads,
-3. publishes the refreshed device state to all entity platforms.
-
-Entities do **not** poll independently.
-
-```text
-DataUpdateCoordinator
-        │
-        ▼
-Trovis557x.async_update()
-        │
-        ▼
-library components / grouped reads
-        │
-        ▼
-ModbusUnit
-        │
-        ▼
-connection
-```
-
-This keeps controller I/O serialized and predictable.
+---
 
 <br/><br/>
-
-## 🚨 Communication errors and recovery
-
-Transport and protocol errors are represented through the
-`modbus-connection` exception hierarchy.
-
-At the Home Assistant boundary, normal communication failures are converted to
-`UpdateFailed`.
-
-Conceptually:
-
-```python
-try:
-    await device.async_update()
-except ModbusError as err:
-    raise UpdateFailed(...) from err
-```
-
-The result is normal Home Assistant coordinator behavior:
-
-- the update fails,
-- affected entities become unavailable,
-- the config entry remains loaded,
-- a later coordinator refresh tries communication again.
-
-The integration does **not** reload the complete config entry for every
-temporary Modbus failure.
-
-This is intentional. A transient socket loss should not recreate the full
-controller model, device tree, and entity platforms.
-
-The connection is closed when the config entry is actually unloaded.
-
-<br/><br/>
-
-## ✍️ Writing values
-
-Writing is part of the integration architecture because it crosses the boundary
-between Home Assistant and the controller model.
-
-Writes pass through two different safety layers:
-
-```mermaid
-flowchart TD
-    ENTITY["Home Assistant entity write"]
-    GATE["Write access switch"]
-    LIB["trovis-modbus write API"]
-    MODBUS["Modbus write"]
-    CTRL["Controller"]
-
-    ENTITY --> GATE
-    GATE --> LIB
-    LIB --> MODBUS
-    MODBUS --> CTRL
-```
-
-The controller-level **Write access** switch is the Home Assistant safety gate.
-After that gate has allowed a write, `trovis-modbus` remains authoritative for
-the controller-side write semantics and validation.
-
-The integration should therefore use the library's public write API instead of
-writing raw Modbus addresses from an entity.
-
-The exact Home Assistant entity platforms used for writable datapoints are
-documented in [[Devices-and-entities]].
-
-For user-facing information about enabling and using writes, see
-[[Changing-settings-safely]].
-
-For the library-side write model, see
-[Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing).
-
-<br/><br/>
-
-## 🏠 Home Assistant representation boundary
-
-The integration maps the neutral controller model supplied by `trovis-modbus`
-to Home Assistant devices and entities.
-
-The architecture only defines the boundary:
-
-- `trovis-modbus` determines what controller-side components and datapoints
-  exist and what they mean,
-- `trovis-modbus-hass` decides how those components and datapoints appear as
-  Home Assistant devices and entities,
-- entity topology is established during setup or reconfiguration,
-- normal coordinator polling updates values but does not dynamically create new
-  entities.
-
-The detailed Home Assistant representation — linked devices, Rk devices,
-Measurements, entity platforms, entity-ID prefixing, optional devices and entity
-creation rules — is documented in:
-
-➡️ [[Devices-and-entities]]
-
-Keeping those details there avoids maintaining the same device/entity model in
-two technical-reference pages.
-
-<br/><br/>
-
-## 🔄 Reconfiguration
-
-Reconfiguration is more than editing a hostname.
-
-The controller is probed again because changes to the connection, unit ID, or
-controller configuration can affect the discovered device model.
-
-A reconfiguration can therefore refresh:
-
-- connection data,
-- Modbus unit ID,
-- controller display name,
-- write-access code,
-- detected model,
-- physical sensors,
-- hydronic topology and supported subsystems.
-
-The entity-ID prefix remains stable.
-
-Normal polling only refreshes the existing model. Run **Reconfigure** after
-changing controller-side configuration that can affect the static structure,
-for example:
-
-- hydronic system code,
-- sensor/input assignments,
-- relevant function blocks,
-- connection type,
-- unit ID.
-
-Entity-topology rules, including sensor retention and stable entity identity,
-are documented in [[Devices-and-entities]].
-
-<br/><br/>
-
-## 💾 Config-entry boundaries
-
-The current config entry conceptually contains two categories of information.
-
-### Connection data
-
-Depending on transport:
-
-```text
-connection type
-host / port / framing
-or
-serial target / serial parameters
-unit ID
-```
-
-### TROVIS identity and probe data
-
-```text
-display name
-stable entity-ID prefix
-write-access code
-detected controller model
-detected physical sensors
-```
-
-The exact field names are implementation details and can evolve with config-entry
-schema migrations.
-
-The important architectural rule is:
-
-> The config entry stores enough transport information to recreate the
-> connection and enough probe information to reconstruct the same stable Home
-> Assistant representation.
-
-<br/><br/>
-
-## 🔌 Current Modbus architecture
-
-The TROVIS integration manages its Modbus connection directly.
-
-For each configured controller, `trovis-modbus-hass`:
-
-1. stores the connection settings in its own Home Assistant config entry,
-2. creates the appropriate `modbus-connection` parameters,
-3. creates a `modbus_connection.tmodbus.ModbusConnection`,
-4. selects the configured Modbus unit using `connection.for_unit(unit_id)`,
-5. passes the resulting backend-neutral `ModbusUnit` to `Trovis557x`,
-6. keeps the connection for the lifetime of the config entry,
-7. closes it when the config entry is unloaded.
-
-```text
-Home Assistant
-      │
-      ▼
-trovis-modbus-hass
-      │
-      ├── owns connection setup and lifecycle
-      │
-      └── creates ModbusConnection
-                    │
-                    ▼
-                 ModbusUnit
-                    │
-                    ▼
-              trovis-modbus
-```
-
-The important boundary is simple:
-
-> `trovis-modbus-hass` owns the Home Assistant side of the connection, while
-> `trovis-modbus` receives only a backend-neutral `ModbusUnit`.
-
-This keeps the TROVIS device library independent from Home Assistant and from
-the concrete Modbus backend.
-
-The integration currently uses the `tmodbus` backend through
-`modbus_connection.tmodbus`.
-
-Connection setup, probing, runtime ownership and recovery are described in the
-sections above.
-
-<br/><br/>
-
-## 📦 Dependency strategy
-
-The dependency layers intentionally do not all request the same packages.
-
-### `trovis-modbus`
-
-The library depends on the **base** `modbus-connection` abstraction and model
-framework.
-
-It does not require a specific runtime backend for normal library use.
-
-Its optional CLI tooling can install a concrete backend separately.
-
-### `trovis-modbus-hass`
-
-Home Assistant needs an actual runtime backend, so the integration requests the
-`tmodbus` backend in addition to `trovis-modbus`.
-
-The exact supported version ranges are maintained in:
-
-```text
-custom_components/trovis557x/manifest.json
-pyproject.toml
-```
-
-Those files are authoritative; this wiki intentionally does not pin a specific
-minor release so the documentation does not become stale after every dependency
-bump.
-
-### Why `tmodbus` may also appear explicitly in the HA manifest
-
-The integration has encountered a Home Assistant packaging edge case where the
-base `modbus-connection` distribution was already installed but the dependency
-introduced by the `[tmodbus]` extra was not pulled in.
-
-The result was:
-
-```text
-ModuleNotFoundError: No module named 'tmodbus'
-```
-
-For that reason the Home Assistant manifest may contain an explicit `tmodbus`
-requirement in addition to `modbus-connection[tmodbus]`.
-
-Architecturally, the backend still belongs below `modbus-connection`; the extra
-direct requirement is a packaging safeguard rather than a second transport
-architecture.
-
-<br/><br/>
-
-## 🧪 Testing the abstraction
-
-The project intentionally tests different layers independently.
-
-### Library tests
-
-Controller semantics, datapoint decoding, grouped reads, hydronic roles, and
-library-side write validation are tested in `trovis-modbus`, not duplicated in
-the Home Assistant test suite.
-
-See the library's
-[Development and contributions](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Development-and-Contributions)
-documentation for its test workflow.
-
-### Integration tests
-
-`trovis-modbus-hass` tests the Home Assistant-specific layer:
-
-- config flow,
-- config-entry migration,
-- device creation,
-- entity gating,
-- entity IDs,
-- write-access gate,
-- translations,
-- coordinator behavior.
-
-### Live hardware tests
-
-Real controllers remain important for behavior that cannot be completely proven
-by mocks.
-
-The project regularly uses TROVIS 5576, 5578, and 5579 hardware for live
-verification.
-
-See [[Development-and-Testing]] for the current testing workflow.
-
-<br/><br/>
-
-## 🧰 Local development override
-
-During local Home Assistant development, the integration can load the
-`trovis-modbus` source tree directly instead of repeatedly reinstalling a wheel.
-
-The integration contains an internal helper that looks for a gitignored local
-configuration file such as:
-
-```python
-LOCAL_TROVIS_MODBUS_SRC = "/config/dev/trovis-modbus/src"
-```
-
-When enabled, that path is inserted before the installed package location.
-
-This is useful when changing both repositories in parallel.
-
-> [!NOTE]
-> `importlib.metadata.version("trovis-modbus")` reports the installed Python
-> distribution version.
->
-> When a local source override is active, the imported source code may therefore
-> be newer than the version string returned by package metadata.
-
-For runtime dependency diagnostics, a temporary development log can use:
-
-```python
-from importlib.metadata import version
-
-_LOGGER.warning(
-    "TROVIS stack: trovis-modbus=%s, modbus-connection=%s, tmodbus=%s",
-    version("trovis-modbus"),
-    version("modbus-connection"),
-    version("tmodbus"),
-)
-```
-
-The normal integration should not need this at warning level permanently, but
-it is useful when validating dependency upgrades.
-
-<br/><br/>
-
 ## 🗺️ Where should a change be implemented?
 
 Use this table before adding controller logic to the Home Assistant layer.
@@ -992,143 +409,38 @@ A useful rule of thumb:
 > If the rule would still be true in a command-line application with no Home
 > Assistant installed, it probably belongs in `trovis-modbus`.
 
-<br/><br/>
-
-## ⚠️ Common architectural mistakes
-
-### Hard-coding registers in Home Assistant entities
-
-Do not do this:
-
-```python
-await unit.write_register(123, value)
-```
-
-from an entity when the register is a TROVIS datapoint.
-
-The datapoint and its write semantics belong in `trovis-modbus`.
-
 ---
-
-### Duplicating metadata
-
-Do not maintain a second copy of:
-
-- min/max values,
-- steps,
-- scales,
-- enum options,
-- units,
-- invalid values
-
-inside Home Assistant entity descriptions if the library already provides them.
-
----
-
-### Treating `socket://` as native Modbus TCP
-
-A TCP socket can carry raw Modbus RTU frames.
-
-Transport:
-
-```text
-TCP
-```
-
-does not automatically mean protocol framing:
-
-```text
-Modbus TCP
-```
-
-This distinction is why the setup separates native Modbus TCP from remote
-serial/RTU transports.
-
----
-
-### Creating a connection per entity
-
-All entities belonging to one controller use the same coordinator, device, unit,
-and connection.
-
-Entity-level sockets would defeat request serialization and create unnecessary
-competing clients.
-
----
-
-### Rebuilding the config entry on every communication error
-
-Temporary transport errors are normal runtime failures.
-
-The coordinator should report the failed refresh and let the connection recover
-on a later request rather than using config-entry reload as a generic reconnect
-mechanism.
-
----
-
-### Dynamically creating entities while polling
-
-The runtime update path refreshes values; it does not mutate the Home Assistant
-entity topology.
-
-Changes to controller configuration that alter the static model belong in the
-setup/reconfiguration path.
 
 <br/><br/>
+## 📚 Technical deep dives
 
-## 📚 Related developer documentation
+The overview above is deliberately kept short. Details live on one dedicated
+page per topic:
 
-### This integration
+- [[Connections-and-transports]] — connection types, `modbus-connection`,
+  `tmodbus`, connection ownership and dependency strategy
+- [[Config-flow-and-reconfiguration]] — initial setup, probing, config entries
+  and reconfiguration
+- [[Coordinator-and-runtime-updates]] — polling, availability, communication
+  errors and recovery
+- [[Devices-and-entities]] — how the controller model becomes Home Assistant
+  devices and entities
+- [[Writing-and-write-access]] — the Home Assistant write path and the Write
+  access safety gate
+- [[Development-and-Testing]] — local development, automated tests and live
+  hardware verification
 
-- [[Installation-and-setup]]
-- [[Connecting-your-TROVIS]]
-- [[Devices-and-entities]]
-- [[Changing-settings-safely]]
-- [[Development-and-Testing]]
-- [[Contributions-workflow]]
-- [[Troubleshooting]]
+For the controller-side model itself, use the
+[`trovis-modbus` wiki](https://github.com/Tom-Bom-badil/trovis-modbus/wiki).
 
-### `trovis-modbus`
+Useful `modbus-connection` references for developers moving another integration
+to the same architecture:
 
-Repository:
-
-https://github.com/Tom-Bom-badil/trovis-modbus
-
-Wiki:
-
-https://github.com/Tom-Bom-badil/trovis-modbus/wiki
-
-### `modbus-connection`
-
-Repository:
-
-https://github.com/home-assistant-libs/modbus-connection
-
-Documentation:
-
-https://home-assistant-libs.github.io/modbus-connection/
-
-Particularly useful starting points for developers:
-
-- Device modelling overview  
-  https://home-assistant-libs.github.io/modbus-connection/modelling/overview/
-- Query helper  
-  https://home-assistant-libs.github.io/modbus-connection/patterns/query-helper/
-- Home Assistant / YAML migration concepts  
-  https://home-assistant-libs.github.io/modbus-connection/home-assistant/yaml-configuration/
-
-### Backend projects
-
-`tmodbus`:
-
-https://github.com/wlcrs/tmodbus
-
-`pymodbus`:
-
-https://github.com/pymodbus-dev/pymodbus
+- [Device modelling overview](https://home-assistant-libs.github.io/modbus-connection/modelling/overview/)
+- [Query helper](https://home-assistant-libs.github.io/modbus-connection/patterns/query-helper/)
+- [Home Assistant / YAML migration concepts](https://home-assistant-libs.github.io/modbus-connection/home-assistant/yaml-configuration/)
 
 <br/><br/>
-
 ## ❤️ Design goal
 
 The project should remain easy to reason about even as the Modbus transport

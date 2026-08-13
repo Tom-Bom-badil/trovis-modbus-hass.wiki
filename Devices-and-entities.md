@@ -1,10 +1,11 @@
+# Devices and entities
 
 This page explains how the **SAMSON TROVIS 557x** integration turns a detected
 controller into Home Assistant devices and entities.
 
 It focuses on the **Home Assistant side** of that job. Controller
-semantics -register and coil definitions, hydronic topology, Rk roles,
-datapoint metadata and controller-specific rules- belong to `trovis-modbus`.
+semantics — register and coil definitions, hydronic topology, Rk roles,
+datapoint metadata and controller-specific rules — belong to `trovis-modbus`.
 
 For the overall integration and Modbus stack, see [[Architecture-and-internals]].
 
@@ -354,7 +355,7 @@ or controller safety rules.
 Writes still pass through the controller-level **Write access** safety gate and
 then through the public `trovis-modbus` write API.
 
-The detailed write architecture is documented in [[Architecture-and-internals]].
+The detailed write architecture is documented in [[Writing-and-write-access]].
 
 For user-facing information, see [[Changing-settings-safely]].
 
@@ -370,56 +371,20 @@ the shared `DataUpdateCoordinator`.
 A normal communication failure therefore affects the shared controller update
 rather than one entity opening its own Modbus connection.
 
-The detailed coordinator, connection and recovery behavior belongs in
-[[Architecture-and-internals]] and is intentionally not duplicated here.
+Polling, communication errors and recovery are documented in
+[[Coordinator-and-runtime-updates]] and are intentionally not duplicated here.
 
 ---
 
 ## 🧑‍💻 Development boundaries
 
-When adding or changing an entity, first decide whether the change describes the
-**controller** or the **Home Assistant representation**.
-
-<table>
-<tr>
-<th>Belongs in <code>trovis-modbus</code></th>
-<th>Belongs in <code>trovis-modbus-hass</code></th>
-</tr>
-<tr>
-<td valign="top">
-
-- register or coil definition,
-- controller availability/range,
-- hydronic role,
-- sensor/input resolver,
-- scale, unit, limits or step,
-- enum values,
-- invalid/sentinel handling,
-- controller-side write rules.
-
-</td>
-<td valign="top">
-
-- Home Assistant platform,
-- entity/device placement,
-- visible name and translation,
-- entity-ID construction,
-- HA device/state class,
-- entity gating based on library metadata,
-- convenience entities such as `climate` or `water_heater`,
-- Home Assistant write-access UI gate.
-
-</td>
-</tr>
-</table>
-
-A Home Assistant entity should not contain a raw TROVIS register or coil address.
-
-If the same rule would also be required by a non-Home-Assistant consumer of the
-controller library, it probably belongs in `trovis-modbus`.
-
-For the complete project-level routing table, see
+The project-level ownership rules are maintained in one place:
 [[Architecture-and-internals#%EF%B8%8F-where-should-a-change-be-implemented]].
+
+For this page, the simple rule is enough:
+
+> `trovis-modbus` decides what the controller data means.
+> `trovis-modbus-hass` decides how that data appears in Home Assistant.
 
 ---
 
@@ -427,10 +392,13 @@ For the complete project-level routing table, see
 
 ### Home Assistant integration
 
-- [[Your-TROVIS-in-Home-Assistant]] - visual/user-facing view of devices
-- [[Changing-settings-safely]] - enabling and using writes
-- [[Architecture-and-internals]] - overall architecture, Modbus stack and runtime
-- [[Development-and-Testing]] - integration development workflow
+- [[Your-TROVIS-in-Home-Assistant]] — visual/user-facing view of devices
+- [[Config-flow-and-reconfiguration]] — probing, reconfiguration and config entries
+- [[Coordinator-and-runtime-updates]] — polling, availability and recovery
+- [[Writing-and-write-access]] — technical write path
+- [[Changing-settings-safely]] — user-facing write safety
+- [[Architecture-and-internals]] — overall architecture and project boundaries
+- [[Development-and-Testing]] — integration development workflow
 
 ### TROVIS device library
 
