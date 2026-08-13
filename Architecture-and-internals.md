@@ -102,7 +102,7 @@ flowchart TD
 
 ### `trovis-modbus-hass`
 
-Repository:
+Repository and Documentation (Wiki):
 
 https://github.com/Tom-Bom-badil/trovis-modbus-hass
 
@@ -140,7 +140,7 @@ It should **not** own:
 
 ### `trovis-modbus`
 
-Repository:
+Repository and Documentation (Wiki):
 
 https://github.com/Tom-Bom-badil/trovis-modbus
 
@@ -224,6 +224,10 @@ This is the key abstraction that keeps the TROVIS device model independent from 
 
 ### `tmodbus`
 
+Repository and Documentation:
+
+https://github.com/wlcrs/tmodbus
+
 Home Assistant currently uses the `tmodbus` backend through `modbus-connection`.
 
 `tmodbus` provides the actual asynchronous Modbus client implementation used at runtime by the integration.
@@ -242,6 +246,14 @@ The TROVIS library itself does not import or depend on `tmodbus` directly.
 <td width="50%" valign="top">
 
 ### `serialx`
+
+Repository:
+
+https://github.com/puddly/serialx
+
+Documentation:
+
+https://puddly.github.io/serialx/
 
 `serialx` is below the Modbus layer.
 
