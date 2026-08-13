@@ -3,8 +3,8 @@ This page explains how the **SAMSON TROVIS 557x** integration turns a detected
 controller into Home Assistant devices and entities.
 
 It focuses on the **Home Assistant side** of that job. Controller
-semantics — register and coil definitions, hydronic topology, Rk roles,
-datapoint metadata and controller-specific rules — belong to `trovis-modbus`.
+semantics -register and coil definitions, hydronic topology, Rk roles,
+datapoint metadata and controller-specific rules- belong to `trovis-modbus`.
 
 For the overall integration and Modbus stack, see [[Architecture-and-internals]].
 
@@ -427,10 +427,10 @@ For the complete project-level routing table, see
 
 ### Home Assistant integration
 
-- [[Your-TROVIS-in-Home-Assistant]] — visual/user-facing view of devices
-- [[Changing-settings-safely]] — enabling and using writes
-- [[Architecture-and-internals]] — overall architecture, Modbus stack and runtime
-- [[Development-and-Testing]] — integration development workflow
+- [[Your-TROVIS-in-Home-Assistant]] - visual/user-facing view of devices
+- [[Changing-settings-safely]] - enabling and using writes
+- [[Architecture-and-internals]] - overall architecture, Modbus stack and runtime
+- [[Development-and-Testing]] - integration development workflow
 
 ### TROVIS device library
 
