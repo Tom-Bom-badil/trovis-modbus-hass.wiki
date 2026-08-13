@@ -148,13 +148,13 @@ This is the backend-neutral TROVIS device library and the authoritative source f
 
 The library owns:
 
-- supported SAMSON and compatible OEM controller profiles,
+- profiles of the supported controllers,
 - controller probing,
 - hydronic system definitions,
 - Rk roles and optional subsystems,
 - physical sensor/input definitions,
 - holding-register and coil definitions,
-- manufacturer-reference to zero-based Modbus/PDU address conversion,
+- zero-based Modbus/PDU address conversion,
 - model-specific readable ranges,
 - grouped-read planning constraints,
 - data types, units and scaling,
