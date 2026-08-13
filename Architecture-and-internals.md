@@ -96,6 +96,10 @@ flowchart TD
 
 ## 🧩 Project and dependency layers
 
+<table>
+<tr>
+<td width="50%" valign="top">
+
 ### `trovis-modbus-hass`
 
 Repository:
@@ -131,7 +135,8 @@ It should **not** own:
 - TROVIS-specific write sequences,
 - low-level Modbus protocol implementation.
 
----
+</td>
+<td width="50%" valign="top">
 
 ### `trovis-modbus`
 
@@ -139,29 +144,44 @@ Repository:
 
 https://github.com/Tom-Bom-badil/trovis-modbus
 
-`trovis-modbus` is the backend-neutral device library and the authoritative
-source for TROVIS-specific controller knowledge.
+This is the backend-neutral TROVIS device library and the authoritative source for controller-specific knowledge. It receives a `modbus_connection.ModbusUnit` from its caller. The same TROVIS model can therefore be used by Home Assistant, the command-line query tool, automated tests, or another application without changing the controller model.
 
-From the integration's point of view, the important contract is simple:
+The library owns:
 
-- the integration provides a `modbus_connection.ModbusUnit`,
-- the library probes and represents the TROVIS controller,
-- the library exposes neutral datapoints, metadata, capabilities, and validated
-  read/write operations,
-- the integration maps that neutral model into Home Assistant.
+- supported SAMSON and compatible OEM controller profiles,
+- controller probing,
+- hydronic system definitions,
+- Rk roles and optional subsystems,
+- physical sensor/input definitions,
+- holding-register and coil definitions,
+- manufacturer-reference to zero-based Modbus/PDU address conversion,
+- model-specific readable ranges,
+- grouped-read planning constraints,
+- data types, units and scaling,
+- invalid/sentinel values,
+- neutral datapoint metadata,
+- enum options,
+- numeric limits and steps,
+- derived TROVIS values and states,
+- validated reads and writes,
+- TROVIS write-access handling,
+- controller-specific write preconditions.
 
-Detailed controller profiles, hydronic topology, Rk roles, sensor/input
-resolution, register/coil definitions, address conversion, read planning,
-scaling, invalid values, write validation, and derived TROVIS values belong to
-the **`trovis-modbus` documentation** and are intentionally not duplicated here.
+It does **not** own:
 
-Useful library references:
+- Home Assistant devices,
+- Home Assistant entity IDs,
+- config entries,
+- Home Assistant translations,
+- physical connection creation,
+- a concrete Modbus backend.
 
-- [Architecture and scope](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Architecture-and-Scope)
-- [Controller profiles and hydronic model](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Controller-Profiles-and-Hydronic-Model)
-- [Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing)
+</td>
+</tr>
 
----
+<tr>
+<td colspan="2" valign="top">
+
 ### `modbus-connection`
 
 Repository:
@@ -172,8 +192,7 @@ Documentation:
 
 https://home-assistant-libs.github.io/modbus-connection/
 
-`modbus-connection` provides the common Modbus abstraction used between the
-device model and the backend.
+`modbus-connection` provides the common Modbus abstraction used between the device model and the backend.
 
 Its most important concepts for this project are:
 
@@ -186,8 +205,7 @@ Its most important concepts for this project are:
 - pooled/grouped read planning
 - an in-memory test backend
 
-A physical Modbus connection can address multiple unit IDs. A `ModbusUnit`
-represents one selected unit on that connection:
+A physical Modbus connection can address multiple unit IDs. A `ModbusUnit` represents one selected unit on that connection:
 
 ```python
 unit = connection.for_unit(unit_id)
@@ -196,19 +214,19 @@ device = Trovis557x(unit, ...)
 
 `trovis-modbus` only needs the resulting `unit`.
 
-This is the key abstraction that keeps the TROVIS device model independent from
-`tmodbus`, `pymodbus`, TCP sockets, serial devices, and future Home Assistant
-connection helpers.
+This is the key abstraction that keeps the TROVIS device model independent from `tmodbus`, `pymodbus`, TCP sockets, serial devices, and future Home Assistant connection helpers.
 
----
+</td>
+</tr>
+
+<tr>
+<td width="50%" valign="top">
 
 ### `tmodbus`
 
-Home Assistant currently uses the `tmodbus` backend through
-`modbus-connection`.
+Home Assistant currently uses the `tmodbus` backend through `modbus-connection`.
 
-`tmodbus` provides the actual asynchronous Modbus client implementation used at
-runtime by the integration.
+`tmodbus` provides the actual asynchronous Modbus client implementation used at runtime by the integration.
 
 It supports, among other transports relevant here:
 
@@ -216,12 +234,12 @@ It supports, among other transports relevant here:
 - Modbus RTU over TCP,
 - Modbus RTU over serial.
 
-Its asynchronous serial support uses `serialx`, which also makes remote serial
-targets possible.
+Its asynchronous serial support uses `serialx`, which also makes remote serial targets possible.
 
-The TROVIS library itself does **not** import or depend on `tmodbus` directly.
+The TROVIS library itself does not import or depend on `tmodbus` directly.
 
----
+</td>
+<td width="50%" valign="top">
 
 ### `serialx`
 
@@ -234,10 +252,11 @@ For this project it is relevant for:
 - `socket://...`,
 - `esphome://...`.
 
-The important distinction is that these remain **serial Modbus RTU
-connections**. Only the serial transport is remote.
+The important distinction is that these remain **serial Modbus RTU connections**. Only the serial transport is remote.
 
----
+</td>
+</tr>
+</table>
 
 ## 🔀 Why `modbus-connection` is useful here
 
