@@ -1,4 +1,3 @@
-# Devices and entities
 
 This page explains how the **SAMSON TROVIS 557x** integration turns a detected
 controller into Home Assistant devices and entities.
