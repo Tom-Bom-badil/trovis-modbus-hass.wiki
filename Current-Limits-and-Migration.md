@@ -1,4 +1,3 @@
-# Current limits and migration
 
 ## Deliberate scope
 

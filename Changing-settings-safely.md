@@ -1,4 +1,3 @@
-# Changing settings safely
 
 The TROVIS controller remains responsible for the actual heating control. Home Assistant is mainly intended for monitoring and for **occasional, deliberate fine adjustment** of settings that the integration can interpret safely.
 

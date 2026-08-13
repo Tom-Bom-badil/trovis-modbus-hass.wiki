@@ -1,4 +1,3 @@
-<br/>
 
 Installing the integration itself only takes a few minutes. The only thing you
 need beforehand is a working Modbus connection between Home Assistant and your

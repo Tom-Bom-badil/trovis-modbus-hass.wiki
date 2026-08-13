@@ -1,4 +1,3 @@
-# Supported controllers
 
 The integration supports the SAMSON TROVIS 557x controller family as well as
 several compatible OEM controllers based on the same platforms.

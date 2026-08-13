@@ -1,4 +1,3 @@
-# Coordinator and runtime updates
 
 Once a TROVIS config entry has been set up, normal operation is intentionally
 simple: one coordinator refreshes the shared controller state and all entities

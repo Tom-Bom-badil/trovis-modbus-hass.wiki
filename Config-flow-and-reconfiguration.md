@@ -1,4 +1,3 @@
-# Config flow and reconfiguration
 
 This page explains how a TROVIS controller moves from connection details entered
 by the user to a stable Home Assistant config entry and runtime device.

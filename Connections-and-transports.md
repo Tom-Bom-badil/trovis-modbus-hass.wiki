@@ -1,4 +1,3 @@
-# Connections and transports
 
 This page covers the part of the integration that turns stored connection
 settings into the backend-neutral `ModbusUnit` used by `trovis-modbus`.

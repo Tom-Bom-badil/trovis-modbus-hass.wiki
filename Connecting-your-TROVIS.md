@@ -1,4 +1,3 @@
-# Connecting your TROVIS
 
 A TROVIS controller communicates over **Modbus RTU** on its serial interface. Home Assistant can reach that interface in several ways, and the integration supports the three connection styles most commonly used with TROVIS installations.
 

@@ -1,4 +1,3 @@
-# Understanding your TROVIS
 
 TROVIS controllers can look complicated at first because one controller can be used for many different heating and district-heating systems. The good news is that the integration already reads most of that structure for you.
 

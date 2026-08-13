@@ -1,4 +1,3 @@
-# Your TROVIS in Home Assistant
 
 After setup, the integration turns the controller's detected hydronic structure into a set of linked Home Assistant devices. You do not have to build the structure manually or maintain Modbus YAML yourself.
 

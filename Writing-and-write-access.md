@@ -1,4 +1,3 @@
-# Writing and write access
 
 Reading a controller is relatively harmless. Writing to a heating controller is
 different, so the integration deliberately keeps the Home Assistant safety gate
