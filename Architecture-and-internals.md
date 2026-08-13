@@ -1,4 +1,6 @@
 
+<br/>
+
 This page is the developer-oriented technical reference for the **SAMSON TROVIS
 557x** Home Assistant integration.
 
@@ -13,7 +15,7 @@ implemented.
 > [`trovis-modbus` wiki](https://github.com/Tom-Bom-badil/trovis-modbus/wiki)
 > so the same controller knowledge is not documented twice.
 
----
+<br/><br/>
 
 ## 🧭 Architecture at a glance
 
@@ -92,7 +94,7 @@ flowchart TD
     LOCAL -->|"Modbus RTU"| TROVIS
 ```
 
----
+<br/><br/>
 
 ## 🧩 Project and dependency layers
 
@@ -274,6 +276,8 @@ The important distinction is that these remain **serial Modbus RTU connections**
 </tr>
 </table>
 
+<br/><br/>
+
 ## 🔀 Why `modbus-connection` is useful here
 
 > [!TIP]
@@ -343,7 +347,7 @@ That split is deliberate. A change in the Home Assistant transport stack should
 not require changes to register definitions, hydronic configurations, or entity
 logic.
 
----
+<br/><br/>
 
 ## 🔌 Connection types
 
@@ -413,7 +417,7 @@ See [[Connecting-your-TROVIS]] for the user-facing connection guide.
 > uses `ModbusSerialParams`. A Serial target can be local or remote, for example
 > `socket://...` or `esphome://...`.
 
----
+<br/><br/>
 
 ## 🔁 Connection ownership and lifecycle
 
@@ -439,7 +443,7 @@ Individual entities never create their own connections.
 > or different TROVIS config entries is expected to become a Home Assistant
 > responsibility when the shared Modbus helper/API is available.
 
----
+<br/><br/>
 
 ### Runtime setup sequence
 
@@ -469,7 +473,7 @@ The connection object belongs to the config-entry lifetime.
 
 When the entry is unloaded, the integration closes the connection.
 
----
+<br/><br/>
 
 ### Lazy connection opening
 
@@ -492,7 +496,7 @@ the backend.
 A dropped connection is treated as a communication failure, not as a reason to
 rebuild the entire Home Assistant config entry.
 
----
+<br/><br/>
 
 ## 🔎 Controller setup and probing
 
@@ -546,7 +550,7 @@ subsequent model construction determine or resolve:
 - optional subsystems,
 - datapoints that are meaningful for the detected installation.
 
----
+<br/><br/>
 
 ## 🧠 Library model boundary
 
@@ -572,7 +576,8 @@ The detailed model is documented in the library wiki:
 - [Controller profiles and hydronic model](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Controller-Profiles-and-Hydronic-Model)
 - [Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing)
 
----
+<br/><br/>
+
 ## ⏱️ Polling and the coordinator
 
 The Home Assistant integration uses one `DataUpdateCoordinator` per TROVIS
@@ -607,7 +612,7 @@ connection
 
 This keeps controller I/O serialized and predictable.
 
----
+<br/><br/>
 
 ## 🚨 Communication errors and recovery
 
@@ -641,7 +646,7 @@ controller model, device tree, and entity platforms.
 
 The connection is closed when the config entry is actually unloaded.
 
----
+<br/><br/>
 
 ## ✍️ Writing values
 
@@ -680,7 +685,7 @@ For user-facing information about enabling and using writes, see
 For the library-side write model, see
 [Datapoints, reading, and writing](https://github.com/Tom-Bom-badil/trovis-modbus/wiki/Datapoints,-reading,-and-writing).
 
----
+<br/><br/>
 
 ## 🏠 Home Assistant representation boundary
 
@@ -706,7 +711,7 @@ creation rules — is documented in:
 Keeping those details there avoids maintaining the same device/entity model in
 two technical-reference pages.
 
----
+<br/><br/>
 
 ## 🔄 Reconfiguration
 
@@ -740,7 +745,7 @@ for example:
 Entity-topology rules, including sensor retention and stable entity identity,
 are documented in [[Devices-and-entities]].
 
----
+<br/><br/>
 
 ## 💾 Config-entry boundaries
 
@@ -777,7 +782,7 @@ The important architectural rule is:
 > connection and enough probe information to reconstruct the same stable Home
 > Assistant representation.
 
----
+<br/><br/>
 
 ## 🔌 Current Modbus architecture
 
@@ -824,7 +829,7 @@ The integration currently uses the `tmodbus` backend through
 Connection setup, probing, runtime ownership and recovery are described in the
 sections above.
 
----
+<br/><br/>
 
 ## 📦 Dependency strategy
 
@@ -874,7 +879,7 @@ Architecturally, the backend still belongs below `modbus-connection`; the extra
 direct requirement is a packaging safeguard rather than a second transport
 architecture.
 
----
+<br/><br/>
 
 ## 🧪 Testing the abstraction
 
@@ -913,7 +918,7 @@ verification.
 
 See [[Development-and-Testing]] for the current testing workflow.
 
----
+<br/><br/>
 
 ## 🧰 Local development override
 
@@ -954,7 +959,7 @@ _LOGGER.warning(
 The normal integration should not need this at warning level permanently, but
 it is useful when validating dependency upgrades.
 
----
+<br/><br/>
 
 ## 🗺️ Where should a change be implemented?
 
@@ -987,7 +992,7 @@ A useful rule of thumb:
 > If the rule would still be true in a command-line application with no Home
 > Assistant installed, it probably belongs in `trovis-modbus`.
 
----
+<br/><br/>
 
 ## ⚠️ Common architectural mistakes
 
@@ -1069,7 +1074,7 @@ entity topology.
 Changes to controller configuration that alter the static model belong in the
 setup/reconfiguration path.
 
----
+<br/><br/>
 
 ## 📚 Related developer documentation
 
@@ -1122,7 +1127,7 @@ https://github.com/wlcrs/tmodbus
 
 https://github.com/pymodbus-dev/pymodbus
 
----
+<br/><br/>
 
 ## ❤️ Design goal
 
