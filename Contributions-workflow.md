@@ -109,4 +109,4 @@ if you want to help developing the integration further.
   the right branch.
 
 
-**❤️ Once more: Thank you for contributing, much appreciated!!! :) ❤️**
+<div align="center" font-size="large">**❤️ Once more: Thank you for contributing, much appreciated!!! :) ❤️**</div>
