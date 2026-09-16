@@ -14,4 +14,4 @@
 > Accordingly, this Wiki has also been merged into the central repository.
 >
 > Click [here](https://github.com/Tom-Bom-badil/samson_trovis_557x/wiki/HA-Home) to continue to the Wiki in the central repository at 
-> [`github.com/Tom-Bom-badil/samson_trovis_557x`](https://github.com/Tom-Bom-badil/samson_trovis_557x/wiki).
+> `github.com/Tom-Bom-badil/samson_trovis_557x`.
