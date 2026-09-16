@@ -2,7 +2,7 @@
 
 <br/>
 
-> [!NOTE]
+> [!IMPORTANT]
 >
 > Thank you for visiting the Wiki of `trovis-modbus-hass`.
 >
