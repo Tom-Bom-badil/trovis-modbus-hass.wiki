@@ -6,9 +6,9 @@
 >
 > Thank you for visiting the Wiki of `trovis-modbus-hass`.
 >
-> Please note that this project has moved to the central TROVIS repository.<br/>
-> This was done to keep the integration, documentation, and related project<br/>
-> information in one place and to avoid maintaining duplicate content across<br/>
+> Please note that this project has moved to the central TROVIS repository. 
+> This was done to keep the integration, documentation, and related project 
+> information in one place and to avoid maintaining duplicate content across 
 > multiple repositories.<br/>
 >
 > Accordingly, this Wiki has also been merged into the central repository.
