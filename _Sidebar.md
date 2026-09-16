@@ -1,5 +1,5 @@
 > [!Note]
-> **Deprecated repo -<br/>read the notes in [🏡 Home](./Home) first!**
+> **Deprecated repository -<br/>read the notes in [🏡 Home](./Home) first!**
 
 
 ## [🏡 Home](./Home)
