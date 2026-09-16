@@ -1,3 +1,7 @@
+> [!Note]
+> Deprecated repo - read the notes at [🏡 Home](./Home) first!
+
+
 ## [🏡 Home](./Home)
 
 * [List of recent changes 🎈](./Change-log)
